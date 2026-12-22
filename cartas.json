@@ -2,135 +2,197 @@
   {
     "nombre": "El Loco",
     "imagen": "assets/arcanos/00-el-loco.webp",
-    "texto": "El Loco representa el inicio del viaje, la libertad de explorar lo desconocido y la confianza en el destino. Es impulso puro, sin estructura ni miedo."
+    "texto": "El Loco representa el inicio del viaje, la libertad de explorar lo desconocido y la confianza en el destino. Es impulso puro, sin estructura ni miedo.",
+    "numero": 0,
+    "hilo": "la curiosidad que te mueve a salir",
+    "gesto": "probar un paso pequeño en terreno conocido antes de seguir"
   },
   {
     "nombre": "El Asador Maestro",
     "imagen": "assets/arcanos/1-el-asador-maestro.webp",
-    "texto": "El Asador Maestro representa la alquimia de lo cotidiano. Invita a encontrar lo sagrado en los rituales simples, a reunir y nutrir. Esta carta habla de la maestría alcanzada con paciencia y fuego lento."
+    "texto": "El Asador Maestro representa la alquimia de lo cotidiano. Invita a encontrar lo sagrado en los rituales simples, a reunir y nutrir. Esta carta habla de la maestría alcanzada con paciencia y fuego lento.",
+    "numero": 1,
+    "hilo": "el tiempo que necesita lo que estás cuidando",
+    "gesto": "darle a una conversación el tiempo que le darías a un fuego recién prendido"
   },
   {
     "nombre": "La Sacerdotisa",
     "imagen": "assets/arcanos/2-la-sacerdotisa.webp",
-    "texto": "La Sacerdotisa representa el conocimiento oculto, la intuición y la sabiduría ancestral. Es la guardiana de los misterios y guía espiritual en momentos de introspección."
+    "texto": "La Sacerdotisa representa el conocimiento oculto, la intuición y la sabiduría ancestral. Es la guardiana de los misterios y guía espiritual en momentos de introspección.",
+    "numero": 2,
+    "hilo": "lo que oís cuando baja el ruido",
+    "gesto": "dejar un rato de silencio antes de contestar"
   },
   {
     "nombre": "La Emperatriz",
     "imagen": "assets/arcanos/3-la-emperatriz.webp",
-    "texto": "La Emperatriz representa la fertilidad, la creación, la belleza y la conexión con la naturaleza. Es símbolo de abundancia y amor maternal. Esta carta sugiere que estás en un momento fértil para tus ideas, relaciones o proyectos. Escuchá tu intuición y dejá crecer lo que nace desde el corazón."
+    "texto": "La Emperatriz representa la fertilidad, la creación, la belleza y la conexión con la naturaleza. Es símbolo de abundancia y amor maternal. Esta carta sugiere que estás en un momento fértil para tus ideas, relaciones o proyectos. Escuchá tu intuición y dejá crecer lo que nace desde el corazón.",
+    "numero": 3,
+    "hilo": "el cuidado de algo que empieza a crecer",
+    "gesto": "hacerle un lugar concreto a esa idea en tu día"
   },
   {
     "nombre": "El Emperador",
     "imagen": "assets/arcanos/4-el-emperador.webp",
-    "texto": "El Emperador representa la autoridad, la estructura y el control. Es símbolo de estabilidad, disciplina y liderazgo firme. Esta carta sugiere que es momento de asumir el mando de tu vida, establecer límites claros y construir sobre bases sólidas. También puede indicar la presencia de una figura paterna influyente."
+    "texto": "El Emperador representa la autoridad, la estructura y el control. Es símbolo de estabilidad, disciplina y liderazgo firme. Esta carta sugiere que es momento de asumir el mando de tu vida, establecer límites claros y construir sobre bases sólidas. También puede indicar la presencia de una figura paterna influyente.",
+    "numero": 4,
+    "hilo": "el límite que permite sostener algo",
+    "gesto": "acordar una regla clara y escuchar cómo le cae a la otra persona"
   },
   {
     "nombre": "El Hierofante",
     "imagen": "assets/arcanos/5-el-hierofante.webp",
-    "texto": "El Hierofante simboliza la sabiduría ancestral, la tradición y la guía espiritual. Representa el conocimiento transmitido por instituciones, maestros o figuras de autoridad espiritual. Esta carta sugiere buscar consejo en lo establecido, respetar rituales y aprender de fuentes confiables antes de actuar."
+    "texto": "El Hierofante simboliza la sabiduría ancestral, la tradición y la guía espiritual. Representa el conocimiento transmitido por instituciones, maestros o figuras de autoridad espiritual. Esta carta sugiere buscar consejo en lo establecido, respetar rituales y aprender de fuentes confiables antes de actuar.",
+    "numero": 5,
+    "hilo": "el saber que recibiste de otros",
+    "gesto": "preguntarle a alguien de confianza cómo aprendió lo que sabe"
   },
   {
     "nombre": "Los Enamorados",
     "imagen": "assets/arcanos/6-los-enamorados.webp",
-    "texto": "Los Enamorados representan el amor, la unión y las decisiones que conectan el corazón con el camino de vida. Esta carta invita a escuchar la voz interior al enfrentar una elección importante, y simboliza tanto la atracción emocional como el compromiso profundo con uno mismo o con otro ser."
+    "texto": "Los Enamorados representan el amor, la unión y las decisiones que conectan el corazón con el camino de vida. Esta carta invita a escuchar la voz interior al enfrentar una elección importante, y simboliza tanto la atracción emocional como el compromiso profundo con uno mismo o con otro ser.",
+    "numero": 6,
+    "hilo": "la elección que te compromete con alguien",
+    "gesto": "poner en palabras qué querés cuidar en ese vínculo"
   },
   {
     "nombre": "El Carro",
     "imagen": "assets/arcanos/7-el-carro.webp",
-    "texto": "El Carro simboliza la victoria, el avance decidido y el control de fuerzas opuestas. Representa determinación, voluntad de conquistar obstáculos y equilibrio entre instinto y razón. Esta carta impulsa a avanzar con confianza, sin perder de vista el rumbo elegido."
+    "texto": "El Carro simboliza la victoria, el avance decidido y el control de fuerzas opuestas. Representa determinación, voluntad de conquistar obstáculos y equilibrio entre instinto y razón. Esta carta impulsa a avanzar con confianza, sin perder de vista el rumbo elegido.",
+    "numero": 7,
+    "hilo": "la dirección de tu esfuerzo",
+    "gesto": "elegir un solo rumbo para el próximo tramo"
   },
   {
     "nombre": "La Justicia",
     "imagen": "assets/arcanos/8-la-justicia.webp",
-    "texto": "La Justicia representa el equilibrio, la verdad y la responsabilidad. Nos recuerda que nuestras decisiones tienen consecuencias y que debemos actuar con integridad. Esta carta invita a mirar con objetividad, a reconocer lo que es justo y a asumir el resultado de nuestros actos."
+    "texto": "La Justicia representa el equilibrio, la verdad y la responsabilidad. Nos recuerda que nuestras decisiones tienen consecuencias y que debemos actuar con integridad. Esta carta invita a mirar con objetividad, a reconocer lo que es justo y a asumir el resultado de nuestros actos.",
+    "numero": 8,
+    "hilo": "el peso de un acuerdo",
+    "gesto": "escuchar las dos versiones antes de sacar conclusiones"
   },
   {
     "nombre": "El Ermitaño",
     "imagen": "assets/arcanos/9-el-ermitanio.webp",
-    "texto": "El Ermitaño simboliza la búsqueda interior y el poder del conocimiento silencioso. Esta carta invita a apartarse del ruido del mundo para conectarse con la sabiduría propia, profundizar en lo esencial y encontrar respuestas en la oscuridad."
+    "texto": "El Ermitaño simboliza la búsqueda interior y el poder del conocimiento silencioso. Esta carta invita a apartarse del ruido del mundo para conectarse con la sabiduría propia, profundizar en lo esencial y encontrar respuestas en la oscuridad.",
+    "numero": 9,
+    "hilo": "la distancia que necesitás para escucharte",
+    "gesto": "buscar un rato a solas y anotar la pregunta que sigue ahí"
   },
   {
     "nombre": "La Rueda de la Fortuna",
     "imagen": "assets/arcanos/10-la-rueda-de-la-fortuna.webp",
-    "texto": "La Rueda de la Fortuna representa los ciclos inevitables de la vida, el cambio constante y el destino en movimiento. Esta carta habla de giros inesperados, suerte cambiante y del poder de adaptarse al ritmo del universo. Nada es permanente."
+    "texto": "La Rueda de la Fortuna representa los ciclos inevitables de la vida, el cambio constante y el destino en movimiento. Esta carta habla de giros inesperados, suerte cambiante y del poder de adaptarse al ritmo del universo. Nada es permanente.",
+    "numero": 10,
+    "hilo": "el ritmo cambiante de las cosas",
+    "gesto": "distinguir qué podés ajustar hoy y qué necesita tiempo"
   },
   {
     "nombre": "La Fuerza",
     "imagen": "assets/arcanos/11-la-fuerza.webp",
-    "texto": "La Fuerza habla del poder que nace de la calma interior. No es la violencia la que domina al puma, sino la dulzura. Esta carta enseña que el coraje verdadero es el que sabe esperar y contener sin reprimir."
+    "texto": "La Fuerza habla del poder que nace de la calma interior. No es la violencia la que domina al puma, sino la dulzura. Esta carta enseña que el coraje verdadero es el que sabe esperar y contener sin reprimir.",
+    "numero": 11,
+    "hilo": "la fuerza de tratar algo con suavidad",
+    "gesto": "sostener un límite con la voz tranquila"
   },
   {
     "nombre": "El Colgado",
     "imagen": "assets/arcanos/12-el-colgado.webp",
-    "texto": "El Colgado representa una pausa necesaria, un momento de rendición o sacrificio voluntario. Es la invitación a ver las cosas desde otra perspectiva, a invertir las prioridades para encontrar claridad. En el Tarot Argentino, este gaucho suspendido entre cielo y tierra revela la sabiduría del que espera con paciencia, el que no actúa por impulso sino por conciencia del ritmo natural de la vida."
+    "texto": "El Colgado representa una pausa necesaria, un momento de rendición o sacrificio voluntario. Es la invitación a ver las cosas desde otra perspectiva, a invertir las prioridades para encontrar claridad. En el Tarot Argentino, este gaucho suspendido entre cielo y tierra revela la sabiduría del que espera con paciencia, el que no actúa por impulso sino por conciencia del ritmo natural de la vida.",
+    "numero": 12,
+    "hilo": "la pausa que cambia el punto de vista",
+    "gesto": "mirar la misma escena desde el lugar de la otra persona"
   },
   {
     "nombre": "La Muerte",
     "imagen": "assets/arcanos/13-la-mort.jpg",
-    "texto": "La Muerte no anuncia un final, sino una transformación inevitable. Representa la caída de viejos sistemas, el derrumbe de lo que ya no sostiene y la necesidad de renacer desde las ruinas. En el Tarot Argentino, La Muerte lleva la bandera rota de lo que fuimos, pero también el poder de construir algo nuevo."
+    "texto": "La Muerte no anuncia un final, sino una transformación inevitable. Representa la caída de viejos sistemas, el derrumbe de lo que ya no sostiene y la necesidad de renacer desde las ruinas. En el Tarot Argentino, La Muerte lleva la bandera rota de lo que fuimos, pero también el poder de construir algo nuevo.",
+    "numero": 13,
+    "hilo": "la despedida de una forma de vivir",
+    "gesto": "reconocer qué etapa terminó y qué te gustaría llevarte de ella"
   },
   {
     "numero": 14,
     "nombre": "La Templanza",
     "imagen": "assets/arcanos/14-la-templanza.webp",
     "descripcion": "En el corazón de la selva, la guardiana de las aguas mezcla el río y la luz. Viste ropajes de fiesta, pero su mayor don es la paciencia: derrama vida gota a gota, en perfecto equilibrio. Su pulso es el de la naturaleza; ni apura ni retiene, solo fluye y confía. La Templanza es el arte de unir opuestos, de sanar sin prisa y esperar sin ansiedad. Es el puente sutil entre lo que fue y lo que será.",
-    "clave": "Equilibrio, paciencia, armonía, sanación, fluidez"
+    "clave": "Equilibrio, paciencia, armonía, sanación, fluidez",
+    "hilo": "la medida justa entre dos necesidades",
+    "gesto": "ensayar una combinación pequeña y darle tiempo para asentarse"
   },
   {
     "numero": 15,
     "nombre": "El Diablo",
     "imagen": "assets/arcanos/15-thedev.webp",
     "descripcion": "En lo alto de la fiesta, entre tambores y máscaras, danza el Diablo: señor del deseo, la tentación y el desenfreno. Su poder no está en los cuernos, sino en la risa seductora que invita a romper las cadenas del pudor. Quien lo mira a los ojos siente vértigo y fascinación: lo prohibido llama, lo oculto vibra. El Diablo te enfrenta a tus pasiones más intensas, pero también a la libertad de elegir. ¿Serás esclavo de tus sombras o director de tu propio carnaval?",
-    "clave": "Deseo, tentación, pasión, instinto, liberación"
+    "clave": "Deseo, tentación, pasión, instinto, liberación",
+    "hilo": "el deseo que se mezcla con la costumbre",
+    "gesto": "ponerle nombre a lo que te atrae y preguntarte cuánto espacio querés darle"
   },
   {
     "numero": 16,
     "nombre": "La Torre",
     "imagen": "assets/arcanos/16-la-torre.webp",
     "descripcion": "Una torre de iglesia se derrumba mientras un rayo ilumina una tormenta en la puna. La Torre representa el cambio drástico, el caos y la revelación: aquello que parecía firme puede caer para mostrar una verdad que ya no podía permanecer oculta.",
-    "clave": "Cambio drástico, caos, revelación"
+    "clave": "Cambio drástico, caos, revelación",
+    "hilo": "lo que se hace visible cuando cambia una estructura",
+    "gesto": "revisar un supuesto y buscar un apoyo que siga firme"
   },
   {
     "numero": 17,
     "nombre": "La Estrella",
     "imagen": "assets/arcanos/17-la-estrella.webp",
     "descripcion": "Bajo la bóveda de un cielo andino, la Estrella guía en silencio. Dos mujeres siembran agua y esperanza, renovando el cauce de la vida. Cada estrella es promesa: después de la tormenta, llega la calma. La Estrella invita a confiar, a dejarse iluminar y a renacer con fe humilde. Es el resplandor que sana heridas, la inspiración que enciende futuros. Mira arriba: la esperanza te pertenece.",
-    "clave": "Esperanza, inspiración, fe, renovación, sanación"
+    "clave": "Esperanza, inspiración, fe, renovación, sanación",
+    "hilo": "la esperanza que encuentra un cauce",
+    "gesto": "volver a una práctica sencilla que te devuelva el ánimo"
   },
   {
     "numero": 18,
     "nombre": "La Luna",
     "imagen": "assets/arcanos/18-la-luna.webp",
     "descripcion": "Entre reflejos y sombras, la Luna ilumina caminos de misterio. El gato y el quirquincho dialogan en silencio bajo un cielo lleno de secretos. Las torres vigilan desde lejos, pero el agua revela lo oculto. La Luna invita a explorar la intuición, a no temer a la noche interna, a soñar despierto. A veces el miedo distorsiona, otras veces guía. Escuchá tus presentimientos: hay verdades que solo brillan cuando todo parece confuso.",
-    "clave": "Intuición, misterio, sueños, engaños, autoconocimiento"
+    "clave": "Intuición, misterio, sueños, engaños, autoconocimiento",
+    "hilo": "la diferencia entre lo que intuís y lo que sabés",
+    "gesto": "escribir por separado una impresión y un hecho que puedas comprobar"
   },
   {
     "numero": 19,
     "nombre": "El Sol",
     "imagen": "assets/arcanos/19-el-sol.webp",
     "descripcion": "Bajo el sol radiante y las banderas celestes, el juego es celebración y encuentro. Los girasoles siguen la luz y los niños corren tras la pelota, sin miedo ni tristeza. El Sol es la energía vital que disipa dudas, la confianza recuperada y la alegría compartida. Después de la noche, llega la claridad; después de la prueba, el gozo simple de vivir. Dejá que tu verdad brille: la felicidad se multiplica cuando se reparte.",
-    "clave": "Alegría, éxito, claridad, vitalidad, celebración"
+    "clave": "Alegría, éxito, claridad, vitalidad, celebración",
+    "hilo": "la alegría que crece al compartirla",
+    "gesto": "invitar a alguien a disfrutar de algo que ya tienen a mano"
   },
   {
     "numero": 20,
     "nombre": "El Juicio",
     "imagen": "assets/arcanos/20-el-juicio.webp",
     "descripcion": "En la cima de la montaña, el Juicio resuena como un eco ancestral. Los espíritus despiertan al llamado del cuerno, listos para renacer. Esta carta invita a reflexionar sobre las acciones pasadas, a asumir responsabilidades y a buscar redención. Es el momento de evaluar lo vivido, aprender de los errores y prepararse para un nuevo comienzo. El Juicio no es un castigo, sino una oportunidad de transformación profunda.",
-    "clave": "Renacimiento, evaluación, responsabilidad, transformación"
+    "clave": "Renacimiento, evaluación, responsabilidad, transformación",
+    "hilo": "la responsabilidad que podés asumir",
+    "gesto": "retomar una conversación pendiente con una pregunta honesta"
   },
   {
     "numero": 21,
     "nombre": "El Mundo",
     "imagen": "assets/arcanos/21-el-mundo.webp",
     "descripcion": "En el centro del universo, el Mundo celebra la plenitud alcanzada. La mujer danza rodeada de símbolos de los cuatro elementos: tierra, agua, aire y fuego. Esta carta representa la culminación de un ciclo, la realización de metas y el equilibrio perfecto entre cuerpo y espíritu. El Mundo invita a disfrutar del viaje recorrido, a reconocer los logros y a abrirse a nuevas posibilidades. Todo está conectado; todo es parte del mismo tejido cósmico.",
-    "clave": "Plenitud, realización, equilibrio, conexión universal"
+    "clave": "Plenitud, realización, equilibrio, conexión universal",
+    "hilo": "el cierre de un recorrido",
+    "gesto": "celebrar con alguien lo que hicieron posible antes de empezar otra cosa"
   },
   {
     "numero": 22,
     "nombre": "As de Copas",
     "imagen": "assets/copas/01-copas-malbec.webp",
     "descripcion": "El inicio de los sentimientos, abundancia emocional, bendiciones y nuevas conexiones. Nota de color: El malbec es la uva emblemática de Argentina. El As de Copas invita a abrir el corazón a nuevas experiencias sensitivas guiadas por la intuición, a recibir bendiciones emocionales y a compartir momentos significativos con los demás.",
-    "clave": "Amor, inicio, bendición, abundancia"
+    "clave": "Amor, inicio, bendición, abundancia",
+    "palo": "copas",
+    "rango": 1,
+    "hilo": "la emoción que recién encuentra palabras",
+    "gesto": "decir con sencillez qué te conmovió"
   },
   {
     "palo": "copas",
@@ -138,7 +200,9 @@
     "nombre": "2 de Copas",
     "imagen": "assets/copas/2-de-copas-cabernet-sauvignon.webp",
     "descripcion": "Dos copas se alzan para brindar, sellando unión, encuentro y reciprocidad. El 2 de Copas celebra el acuerdo entre iguales, el inicio de una relación genuina o un pacto con uno mismo. Simboliza la armonía, la confianza y el placer de compartir lo esencial.",
-    "clave": "Unión, acuerdo, amor, reciprocidad, alianza"
+    "clave": "Unión, acuerdo, amor, reciprocidad, alianza",
+    "hilo": "la reciprocidad en un vínculo",
+    "gesto": "preguntar qué necesita cada parte para sentirse escuchada"
   },
   {
     "palo": "copas",
@@ -146,7 +210,9 @@
     "nombre": "3 de Copas",
     "imagen": "assets/copas/3-de-copas-vino-dulce.webp",
     "descripcion": "Tres copas brindan en lo alto, desbordando alegría y burbujas de oro. El 3 de Copas es celebración compartida, amistad sincera y gozo colectivo. Marca un momento de encuentros felices, gratitud y cosecha de lo sembrado junto a otros.",
-    "clave": "Celebración, amistad, alegría, comunidad, gratitud"
+    "clave": "Celebración, amistad, alegría, comunidad, gratitud",
+    "hilo": "la alegría de tener con quién brindar",
+    "gesto": "acercarte a alguien con quien quieras compartir este momento"
   },
   {
     "palo": "copas",
@@ -154,7 +220,9 @@
     "nombre": "4 de Copas",
     "imagen": "assets/copas/4-de-copas-cabernet-franc.webp",
     "descripcion": "Cuatro copas reposan en equilibrio, reflejando un paisaje sereno de viñedos al atardecer. El 4 de Copas invita a la introspección y al replanteo de deseos y prioridades. A veces, la abundancia no se reconoce hasta que se mira con nuevos ojos. Es un llamado a salir del letargo y abrirse a nuevas oportunidades.",
-    "clave": "Reflexión, reevaluación, oportunidad, introspección"
+    "clave": "Reflexión, reevaluación, oportunidad, introspección",
+    "hilo": "el cansancio que apaga el deseo",
+    "gesto": "volver a mirar una invitación cuando tengas más aire"
   },
   {
     "palo": "copas",
@@ -162,7 +230,9 @@
     "nombre": "5 de Copas",
     "imagen": "assets/copas/5-de-copas-syrah.webp",
     "descripcion": "Cinco copas enmarcan el vino oscuro: tres señalan lo perdido, dos aún sostienen lo que queda. El 5 de Copas es el momento del duelo y la desilusión, pero también el inicio de la aceptación. Mirar de frente lo que duele para soltarlo y volver a elegir. Como el syrah, de la leveza nace un cuerpo más profundo.",
-    "clave": "Pérdida, duelo, aceptación, aprendizaje, recuperación"
+    "clave": "Pérdida, duelo, aceptación, aprendizaje, recuperación",
+    "hilo": "el lugar que ocupa una pérdida",
+    "gesto": "nombrar lo que extrañás y reconocer un apoyo que todavía está"
   },
   {
     "palo": "copas",
@@ -170,7 +240,9 @@
     "nombre": "6 de Copas",
     "imagen": "assets/copas/6-de-copas-inocencia-con-bonarda.webp",
     "descripcion": "Seis copas sobre la mesa evocan memorias de infancia y cosechas compartidas. El 6 de Copas trae nostalgia amable, gestos de ternura y la alegría simple de lo conocido. Bonarda que reconcilia: mirar atrás para recordar quién sos y, desde ahí, volver a brindar.",
-    "clave": "Nostalgia, ternura, memoria, reconciliación, alegría simple"
+    "clave": "Nostalgia, ternura, memoria, reconciliación, alegría simple",
+    "hilo": "la ternura de un recuerdo",
+    "gesto": "recuperar un gesto de cuidado que aprendiste hace tiempo"
   },
   {
     "palo": "copas",
@@ -178,7 +250,9 @@
     "nombre": "7 de Copas",
     "imagen": "assets/copas/7-de-copas-torrontes.webp",
     "descripcion": "Siete copas relucen con promesas distintas: el torrontés aromático abre el abanico de deseos. El 7 de Copas muestra el catálogo de opciones y fantasías: algunas nutren, otras son puro espejismo. Elegí con lucidez, probá sin perder el norte y convertí una ilusión en plan concreto.",
-    "clave": "Opciones, fantasía, tentación, discernimiento, prioridades"
+    "clave": "Opciones, fantasía, tentación, discernimiento, prioridades",
+    "hilo": "la abundancia de opciones",
+    "gesto": "elegir una posibilidad que puedas explorar en pequeño"
   },
   {
     "palo": "copas",
@@ -186,7 +260,9 @@
     "nombre": "8 de Copas",
     "imagen": "assets/copas/8-de-copas-tempranillo.webp",
     "descripcion": "Ocho copas forman un arco perfecto y, aun así, algo llama a partir. El 8 de Copas es madurez: dejar atrás lo que ya no nutre para buscar un sentido más hondo. Como un tempranillo bien criado, el adiós se hace con calma y respeto: se cierra una etapa para abrir otra más verdadera.",
-    "clave": "Desapego, partida, búsqueda interior, transición, maduración"
+    "clave": "Desapego, partida, búsqueda interior, transición, maduración",
+    "hilo": "la despedida de algo que ya dio lo suyo",
+    "gesto": "pensar qué te llevarías y qué preferís dejar en la orilla"
   },
   {
     "palo": "copas",
@@ -194,7 +270,9 @@
     "nombre": "9 de Copas",
     "imagen": "assets/copas/9-de-copas-champagne.webp",
     "descripcion": "Bajo fuegos artificiales, nueve copas de champagne brillan doradas: es el deseo cumplido. Satisfacción, abundancia y goce merecido; brindar por lo logrado con gratitud y disfrute simple, sin exceso ni culpa.",
-    "clave": "Deseo cumplido, satisfacción, abundancia, gratitud, celebración"
+    "clave": "Deseo cumplido, satisfacción, abundancia, gratitud, celebración",
+    "hilo": "el permiso para disfrutar de lo logrado",
+    "gesto": "detenerte en una satisfacción concreta y compartirla si te nace"
   },
   {
     "palo": "copas",
@@ -202,7 +280,9 @@
     "nombre": "10 de Copas",
     "imagen": "assets/copas/10-de-copas-bendiciones-sangria.webp",
     "descripcion": "Farolitos, música y una jarra de sangría compartida: el 10 de Copas es bendición en familia y comunidad. Plenitud emocional, hogar contento y la sensación de que todo encaja. Se celebra lo construido juntos, con gratitud y amor que se reparte como brindis.",
-    "clave": "Plenitud emocional, armonía familiar, celebración, hogar, gratitud"
+    "clave": "Plenitud emocional, armonía familiar, celebración, hogar, gratitud",
+    "hilo": "la pertenencia a una mesa compartida",
+    "gesto": "hacerle lugar a una persona en un momento cotidiano"
   },
   {
     "palo": "copas",
@@ -210,7 +290,9 @@
     "nombre": "Sota de Copas (Sommelier)",
     "imagen": "assets/copas/11-de-copas-sommelier.webp",
     "descripcion": "El sommelier se anuncia como mensajero de emociones: trae noticias del corazón, invitaciones a brindar y sensibilidad para degustar cada sentimiento. La Sota de Copas abre el paladar del alma: curiosidad, estudio y primer amor por lo que conmueve.",
-    "clave": "Mensaje, sensibilidad, invitación, aprendizaje, creatividad"
+    "clave": "Mensaje, sensibilidad, invitación, aprendizaje, creatividad",
+    "hilo": "la curiosidad por lo que otra persona siente",
+    "gesto": "escuchar un matiz antes de ponerle nombre"
   },
   {
     "palo": "copas",
@@ -218,7 +300,9 @@
     "nombre": "Caballo de Copas (Blend)",
     "imagen": "assets/copas/12-de-copas-blend.webp",
     "descripcion": "El anfitrión se levanta a brindar y ofrece un blend generoso: unión de variedades, unión de afectos. El Caballo de Copas avanza con tacto y calidez, llevando propuestas, reconciliaciones y encuentros. Es el gesto que acerca, la invitación que suaviza distancias.",
-    "clave": "Propuesta, movimiento afectivo, conciliación, romanticismo, diplomacia"
+    "clave": "Propuesta, movimiento afectivo, conciliación, romanticismo, diplomacia",
+    "hilo": "la invitación que puede acercar dos orillas",
+    "gesto": "ofrecer un encuentro sencillo y dejar lugar a la respuesta"
   },
   {
     "palo": "bastos",
@@ -226,7 +310,9 @@
     "nombre": "As de Bastos",
     "imagen": "assets/bastos/1-de-bastos.webp",
     "descripcion": "Un mate recién cebado como bastón sagrado: nace la chispa, el impulso de empezar. El As de Bastos es energía disponible, coraje para actuar y semilla creativa que pide tierra y calor. Tomá la iniciativa y poné el cuerpo: el camino se abre al primer sorbo.",
-    "clave": "Inicio, energía, iniciativa, creatividad, emprendimiento"
+    "clave": "Inicio, energía, iniciativa, creatividad, emprendimiento",
+    "hilo": "el impulso de dar el primer paso",
+    "gesto": "poner manos a una tarea que puedas empezar hoy"
   },
   {
     "palo": "bastos",
@@ -234,7 +320,9 @@
     "nombre": "2 de Bastos (El Ombú)",
     "imagen": "assets/bastos/2-de-bastos.webp",
     "descripcion": "Bajo el ombú, árbol-faro de la llanura, se traza el plan. El 2 de Bastos mira el horizonte y elige rumbo: mapa en mano, ideas claras y pie listo para el primer paso fuera de lo conocido. Es tiempo de definir estrategia, asociarse y proyectar en grande.",
-    "clave": "Planificación, visión, decisión, asociaciones, expansión"
+    "clave": "Planificación, visión, decisión, asociaciones, expansión",
+    "hilo": "la elección de un rumbo desde un lugar firme",
+    "gesto": "dibujar dos caminos posibles y mirar qué te atrae de cada uno"
   },
   {
     "palo": "bastos",
@@ -242,6 +330,305 @@
     "nombre": "3 de Bastos",
     "imagen": "assets/bastos/3-de-bastos.webp",
     "descripcion": "Hileras de soja avanzan hacia el horizonte: el 3 de Bastos confirma expansión y proyección. La siembra ya está hecha y empieza a verse el crecimiento sostenido. Es momento de abrir mercados, coordinar aliados y dejar que el plan escale con confianza.",
-    "clave": "Expansión, crecimiento, abundancia, proyección, alianzas"
+    "clave": "Expansión, crecimiento, abundancia, proyección, alianzas",
+    "hilo": "la expansión de algo que ya sembraste",
+    "gesto": "conversar con alguien que podría acompañar el próximo tramo"
+  },
+  {
+    "palo": "bastos",
+    "numero": 4,
+    "nombre": "4 de Bastos",
+    "nota": "Flores del ceibo. Descanso y gratitud.",
+    "imagen": "assets/bastos/04-de-bastos.webp"
+  },
+  {
+    "palo": "bastos",
+    "numero": 5,
+    "nombre": "5 de Bastos",
+    "nota": "Competencia. Cactus andinos.",
+    "imagen": "assets/bastos/05-de-bastos.webp",
+    "alt": "Un cardón de cinco ramas espinosas crece en una maceta de terracota.",
+    "edicion": "reconstruccion"
+  },
+  {
+    "palo": "bastos",
+    "numero": 6,
+    "nombre": "6 de Bastos",
+    "nota": "La victoria y el reconocimiento de los lapachos.",
+    "imagen": "assets/bastos/06-de-bastos.webp"
+  },
+  {
+    "palo": "bastos",
+    "numero": 7,
+    "nombre": "7 de Bastos",
+    "nota": "La defensa y la firmeza del árbol de acacia.",
+    "imagen": "assets/bastos/07-de-bastos.webp"
+  },
+  {
+    "palo": "bastos",
+    "numero": 8,
+    "nombre": "8 de Bastos",
+    "nota": "Rapidez y dinamismo del maracuyá.",
+    "imagen": "assets/bastos/08-de-bastos.webp"
+  },
+  {
+    "palo": "bastos",
+    "numero": 9,
+    "nombre": "9 de Bastos",
+    "nota": "La perseverancia del palo rosa.",
+    "imagen": "assets/bastos/09-de-bastos.webp"
+  },
+  {
+    "palo": "bastos",
+    "numero": 10,
+    "nombre": "10 de Bastos",
+    "nota": "El esforzado mensú.",
+    "imagen": "assets/bastos/10-de-bastos.webp"
+  },
+  {
+    "palo": "bastos",
+    "numero": 11,
+    "nombre": "Sota de Bastos",
+    "nota": "El gaucho en la exploración.",
+    "imagen": "assets/bastos/11-de-bastos.webp"
+  },
+  {
+    "palo": "bastos",
+    "numero": 12,
+    "nombre": "Caballo de Bastos",
+    "nota": "Cacique guaraní.",
+    "imagen": "assets/bastos/12-de-bastos.webp"
+  },
+  {
+    "palo": "bastos",
+    "numero": 13,
+    "nombre": "Reina de Bastos",
+    "imagen": "assets/bastos/13-de-bastos.webp",
+    "alt": "Una viverista sostiene un plantín de ceibo a orillas del Paraná.",
+    "edicion": "expansion"
+  },
+  {
+    "palo": "bastos",
+    "numero": 14,
+    "nombre": "Rey de Bastos",
+    "imagen": "assets/bastos/14-de-bastos.webp",
+    "alt": "Un guardabosque apoya su vara junto a un quebracho colorado.",
+    "edicion": "expansion"
+  },
+  {
+    "palo": "copas",
+    "numero": 13,
+    "nombre": "Reina de Copas",
+    "imagen": "assets/copas/13-de-copas.webp",
+    "alt": "Una enóloga mira la luz a través de una copa de malbec.",
+    "edicion": "expansion"
+  },
+  {
+    "palo": "copas",
+    "numero": 14,
+    "nombre": "Rey de Copas",
+    "imagen": "assets/copas/14-de-copas.webp",
+    "alt": "Un bodeguero sirve una copa frente a los toneles de una cava.",
+    "edicion": "expansion"
+  },
+  {
+    "palo": "espadas",
+    "numero": 1,
+    "nombre": "As de Espadas",
+    "nota": "El tango en todo su esplendor.",
+    "imagen": "assets/espadas/01-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 2,
+    "nombre": "2 de Espadas",
+    "nota": "Encrucijada para mejorar.",
+    "imagen": "assets/espadas/02-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 3,
+    "nombre": "3 de Espadas",
+    "nota": "Introspección.",
+    "imagen": "assets/espadas/03-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 4,
+    "nombre": "4 de Espadas",
+    "nota": "Un solo cuerpo de cuatro piernas.",
+    "imagen": "assets/espadas/04-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 5,
+    "nombre": "5 de Espadas",
+    "nota": "Aprendiendo la humildad al ganar a un alto costo.",
+    "imagen": "assets/espadas/05-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 6,
+    "nombre": "6 de Espadas",
+    "nota": "Viaje a la recuperación. Seis bailarines.",
+    "imagen": "assets/espadas/06-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 7,
+    "nombre": "7 de Espadas",
+    "nota": "La discreción con máscaras tangueras.",
+    "imagen": "assets/espadas/07-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 8,
+    "nombre": "8 de Espadas",
+    "nota": "Espejos espejados del tango.",
+    "imagen": "assets/espadas/08-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 9,
+    "nombre": "9 de Espadas",
+    "nota": "Zapatos reflexivos que incitan a tomar acción.",
+    "imagen": "assets/espadas/09-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 10,
+    "nombre": "10 de Espadas",
+    "nota": "El final finalmente está finalizando.",
+    "imagen": "assets/espadas/10-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 11,
+    "nombre": "Sota de Espadas",
+    "nota": "El director de orquesta, portador de la verdad.",
+    "imagen": "assets/espadas/11-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 12,
+    "nombre": "Caballo de Espadas",
+    "nota": "Maestro tanguero.",
+    "imagen": "assets/espadas/12-de-espadas.webp"
+  },
+  {
+    "palo": "espadas",
+    "numero": 13,
+    "nombre": "Reina de Espadas",
+    "imagen": "assets/espadas/13-de-espadas.webp",
+    "alt": "Una bandoneonista abre el fuelle bajo una lámpara de la milonga.",
+    "edicion": "expansion"
+  },
+  {
+    "palo": "espadas",
+    "numero": 14,
+    "nombre": "Rey de Espadas",
+    "imagen": "assets/espadas/14-de-espadas.webp",
+    "alt": "Una pareja de milongueros hace una pausa sobre el piso en damero.",
+    "edicion": "expansion"
+  },
+  {
+    "palo": "oros",
+    "numero": 1,
+    "nombre": "As de Oros",
+    "nota": "Una moneda con la cara de Carlos Gardel en homenaje al uno de oro tradicional.",
+    "imagen": "assets/oros/01-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 2,
+    "nombre": "2 de Oros",
+    "nota": "Espoleadoras de Martín Fierro que representan las responsabilidades.",
+    "imagen": "assets/oros/02-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 3,
+    "nombre": "3 de Oros",
+    "nota": "Trabajo en equipo con tres premios Nobel.",
+    "imagen": "assets/oros/03-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 4,
+    "nombre": "4 de Oros",
+    "nota": "Control y protección. Monedas argentinas de 50 y 25 centavos.",
+    "imagen": "assets/oros/04-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 5,
+    "nombre": "5 de Oros",
+    "nota": "Resiliencia y esperanza. Granaderos en honor a Facundo Cabral.",
+    "imagen": "assets/oros/05-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 6,
+    "nombre": "6 de Oros",
+    "nota": "Puertas abriéndose. Diseños históricos argentinos.",
+    "imagen": "assets/oros/06-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 7,
+    "nombre": "7 de Oros",
+    "nota": "Los relojes de la paciencia y la evaluación de logros.",
+    "imagen": "assets/oros/07-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 8,
+    "nombre": "8 de Oros",
+    "nota": "Trabajo diligente de las criptomonedas.",
+    "imagen": "assets/oros/08-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 9,
+    "nombre": "9 de Oros",
+    "nota": "¡Las llaves de la abundancia!",
+    "imagen": "assets/oros/09-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 10,
+    "nombre": "10 de Oros",
+    "nota": "La herencia que nos deja el sable.",
+    "imagen": "assets/oros/10-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 11,
+    "nombre": "Sota de Oros",
+    "nota": "El joyero de la responsabilidad.",
+    "imagen": "assets/oros/11-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 12,
+    "nombre": "12 de Oros · Rey del Truco",
+    "nota": "Rey del truco.",
+    "imagen": "assets/oros/12-de-oros.webp"
+  },
+  {
+    "palo": "oros",
+    "numero": 13,
+    "nombre": "Reina de Oros",
+    "imagen": "assets/oros/13-de-oros.webp",
+    "alt": "Una platera cincela una flor de ceibo en un medallón.",
+    "edicion": "expansion"
+  },
+  {
+    "palo": "oros",
+    "numero": 14,
+    "nombre": "Rey de Oros",
+    "imagen": "assets/oros/14-de-oros.webp",
+    "alt": "Un acuñador examina una moneda frente al volante de su prensa.",
+    "edicion": "expansion"
   }
 ]

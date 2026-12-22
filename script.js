@@ -1,347 +1,351 @@
 'use strict';
 
-const $ = (sel) => document.querySelector(sel);
+const $ = selector => document.querySelector(selector);
 const BASE_PATH = '/tarot/';
-const MERCADO_PAGO_URL = 'https://link.mercadopago.com.ar/tarotargentino';
+const posiciones = ['Pasado', 'Presente', 'Futuro'];
+const modos = {
+  compas: {
+    titulo: 'Consulta al compás',
+    invitacion: 'Pensá en una pregunta puntual. Un arcano menor le da forma a lo que te preocupa. Un arcano mayor te ofrece un gesto para abordarlo.',
+    accion: 'Girar el compás'
+  },
+  'tres-cartas': {
+    titulo: 'Pasado, presente y futuro',
+    invitacion: 'Traé una historia que quieras entender. Elegí tres cartas para mirar de dónde venís, dónde estás y qué camino podrías abrir.',
+    accion: 'Desplegar las cartas'
+  }
+};
 
+// Los observadores de estadísticas de la portada usan estas referencias y el orden histórico del mazo.
 let cartasCache = null;
 let cartaActual = null;
-let preguntaActual = '';
+let carga = null;
+let baraja = null;
+let modo = null;
+let turno = 0;
+let fase = 'entrada';
 let cartasRitual = [];
-let ritualLocked = false;
-
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#039;');
-}
+let seleccion = [];
+let pausa = 0;
 
 function descripcionCarta(carta) {
-  return carta.texto || carta.descripcion || 'Esta carta todavía está desarrollando su interpretación dentro de la baraja.';
-}
-
-function palabrasClave(carta) {
-  return carta.clave || carta.palabras_clave || '';
+  return carta.texto || carta.descripcion || carta.nota;
 }
 
 function rutaProyecto(path) {
-  if (!path) return '';
   if (/^(https?:)?\/\//i.test(path)) return path;
-  return BASE_PATH + String(path).replace(/^\/+/, '');
+  return BASE_PATH + path.replace(/^\/+/, '');
+}
+
+function clasificar(cartas) {
+  if (!Array.isArray(cartas)) throw new Error('Formato de baraja incorrecto.');
+  const mayores = cartas.filter(c => !c.palo);
+  const menores = cartas.filter(c => c.palo);
+  const indices = new Set(mayores.map(c => c.numero));
+  const palos = new Set(menores.map(c => c.palo + '-' + Compas.rango(c)));
+  const faltanMayores = Compas.numeros.some((_, n) => !indices.has(n));
+  const faltanMenores = Compas.palos.some(palo => Compas.rangos.some((_, n) => !palos.has(palo + '-' + (n + 1))));
+  const sinLectura = cartas.some(c => {
+    if (!c.nombre || !c.imagen) return true;
+    if (c.edicion === 'expansion') return !c.palo || ![13, 14].includes(Compas.rango(c)) || !c.alt;
+    return !c.nota && !(descripcionCarta(c) && c.hilo && c.gesto);
+  });
+  if (mayores.length !== 22 || menores.length !== 56 || faltanMayores || faltanMenores || sinLectura) {
+    throw new Error('La baraja no reúne los 22 mayores y los 56 menores con sus lecturas.');
+  }
+  return { mayores, menores };
 }
 
 async function cargarCartas() {
-  if (Array.isArray(cartasCache) && cartasCache.length) return cartasCache;
-
-  const respuesta = await fetch(BASE_PATH + 'cartas.json?ts=' + Date.now(), { cache: 'no-store' });
-  if (!respuesta.ok) throw new Error('No se pudo cargar cartas.json (HTTP ' + respuesta.status + ')');
-
-  const cartas = await respuesta.json();
-  if (!Array.isArray(cartas) || cartas.length === 0) throw new Error('La baraja no contiene cartas disponibles.');
-
-  cartasCache = cartas;
-  return cartasCache;
-}
-
-function mostrarError(mensaje) {
-  const error = $('#formError');
-  if (!error) return;
-  error.textContent = mensaje;
-  error.hidden = false;
-}
-
-function limpiarError() {
-  const error = $('#formError');
-  if (!error) return;
-  error.textContent = '';
-  error.hidden = true;
-}
-
-function configurarApoyo() {
-  const apoyo = $('#apoyo');
-  const link = $('#supportLink');
-
-  if (!apoyo || !link || !MERCADO_PAGO_URL) return;
-
-  link.href = MERCADO_PAGO_URL;
-  apoyo.hidden = false;
-}
-
-function ejeCarta(carta) {
-  const claves = palabrasClave(carta)
-    .split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
-
-  if (claves.length) return claves[0].toLowerCase();
-
-  const nombre = String(carta?.nombre || '').trim();
-  return nombre ? `lo que despierta ${nombre}` : 'lo que esta carta te invita a mirar';
-}
-
-function reflexionCarta(carta) {
-  const eje = ejeCarta(carta);
-
-  if (preguntaActual) {
-    return `Volvé a tu pregunta. ¿Qué cambia si la mirás desde ${eje}? ¿Qué parte de la situación pide ser vista con un poco más de atención?`;
+  if (baraja) return baraja;
+  if (!carga) {
+    carga = fetch(BASE_PATH + 'cartas.json?v=compas-4').then(async respuesta => {
+      if (!respuesta.ok) throw new Error('No se pudo abrir la baraja.');
+      const cartas = await respuesta.json();
+      baraja = clasificar(cartas);
+      cartasCache = cartas;
+      return baraja;
+    }).finally(() => { carga = null; });
   }
-
-  return `Quedate un momento con esta pregunta: ¿dónde aparece ${eje} en tu día de hoy, y qué te invita a mirar con más atención?`;
+  return carga;
 }
 
-function renderCarta(carta) {
-  const resultado = $('#resultado');
-  if (!resultado) return;
-
-  const nombre = carta.nombre || 'Carta';
-  const descripcion = descripcionCarta(carta);
-  const clave = palabrasClave(carta);
-  const imagen = rutaProyecto(carta.imagen || '');
-  const palo = carta.palo ? ` · ${carta.palo}` : '';
-  const preguntaHtml = preguntaActual
-    ? `<p class="reading-question"><span>Tu pregunta</span>“${escapeHtml(preguntaActual)}”</p>`
-    : '';
-
-  resultado.innerHTML = `
-    <article class="card-reading">
-      <div class="card-image-wrap">
-        <img id="cardImage" src="${escapeHtml(imagen)}" alt="${escapeHtml(nombre)}" loading="eager">
-        <div id="cardImageError" class="card-image-error" hidden>La ilustración de esta carta está siendo revisada.</div>
-      </div>
-      <div class="card-copy">
-        <p class="card-kicker">Tu carta${escapeHtml(palo)}</p>
-        <h2>${escapeHtml(nombre)}</h2>
-        ${preguntaHtml}
-        <p class="interpretation">${escapeHtml(descripcion)}</p>
-        ${clave ? `<p class="card-keywords"><strong>Claves:</strong> ${escapeHtml(clave)}</p>` : ''}
-        <div class="reading-reflection">
-          <strong>Para llevarte</strong>
-          <p>${escapeHtml(reflexionCarta(carta))}</p>
-        </div>
-      </div>
-    </article>
-  `;
-
-  const img = $('#cardImage');
-  const fallback = $('#cardImageError');
-  if (img && fallback) {
-    img.addEventListener('error', () => {
-      img.hidden = true;
-      fallback.hidden = false;
-    }, { once: true });
-  }
-
-  const acciones = $('#accionesLectura');
-  if (acciones) acciones.hidden = false;
-
-  configurarApoyo();
-  resultado.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function mezclarYTomar(cartas, cantidad = 7) {
+function mezclarYTomar(cartas, cantidad) {
   const mezcla = [...cartas];
-
-  for (let i = mezcla.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+  for (let i = 0; i < cantidad; i++) {
+    const j = i + Math.floor(Math.random() * (mezcla.length - i));
     [mezcla[i], mezcla[j]] = [mezcla[j], mezcla[i]];
   }
-
-  return mezcla.slice(0, Math.min(cantidad, mezcla.length));
+  return mezcla.slice(0, cantidad);
 }
 
-function limpiarLecturaVisual() {
-  const resultado = $('#resultado');
-  const acciones = $('#accionesLectura');
-  const apoyo = $('#apoyo');
-
-  if (resultado) resultado.innerHTML = '';
-  if (acciones) acciones.hidden = true;
-  if (apoyo) apoyo.hidden = true;
+function elemento(tag, clase, texto) {
+  const el = document.createElement(tag);
+  if (clase) el.className = clase;
+  if (texto) el.textContent = texto;
+  return el;
 }
 
-function renderRitual() {
-  const ritual = $('#ritual');
+function enfocar(el) {
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+}
+
+function limpiar() {
+  turno++;
+  window.clearTimeout(pausa);
+  Compas.reiniciar();
+  cartaActual = null;
+  seleccion = [];
+  cartasRitual = [];
+  fase = 'entrada';
+  for (const id of ['resultado','accionesLectura','apoyo','formError','preguntaLectura','leerCompas']) {
+    const el = $('#' + id);
+    if (!el.hidden) el.hidden = true;
+  }
+  Comentarios.cerrar();
+  $('#preparar').hidden = false;
+  $('#botonTirada').disabled = false;
+  $('#pregunta').value = '';
+  $('#preguntaLectura').textContent = '';
+  $('#cartasResultado').replaceChildren();
+  $('#ritualDeck').replaceChildren();
+  $('#estadoLectura').textContent = '';
+  $('#estadoCompartir').textContent = '';
+  $('#marcasCompas').textContent = 'Desde el borde al centro · Mayor, rango y palo';
+}
+
+function portadaTres() {
+  $('#pasoTres').textContent = 'Tres momentos de tu historia';
+  for (const posicion of posiciones) {
+    const sello = elemento('span', 'tiempo-previo', posicion);
+    sello.setAttribute('aria-hidden','true');
+    $('#ritualDeck').append(sello);
+  }
+}
+
+function abrirRuta(inicial = false) {
+  const destino = location.hash.slice(1);
+  // Los enlaces al resultado y a la consulta humana conservan la lectura en curso.
+  if (destino && destino !== 'inicio' && !Object.hasOwn(modos, destino)) return;
+  const siguiente = Object.hasOwn(modos, destino) ? destino : null;
+  if (modo === siguiente) return;
+  limpiar();
+  modo = siguiente;
+  $('#inicio').hidden = Boolean(modo);
+  if (!modo) {
+    $('#ritual').hidden = true;
+    if (!inicial) enfocar($('#titulo-principal'));
+    return;
+  }
+  const datos = modos[modo];
+  $('#ritualTitle').textContent = datos.titulo;
+  $('#ritualHint').textContent = datos.invitacion;
+  $('#botonTirada').textContent = datos.accion;
+  $('#compas').hidden = modo !== 'compas';
+  $('#tres-cartas').hidden = modo !== 'tres-cartas';
+  if (modo === 'compas') Compas.construir();
+  else portadaTres();
+  $('#ritual').hidden = false;
+  enfocar($('#ritualTitle'));
+}
+
+function textoPosicion(carta, indice) {
+  if (carta.nota || carta.edicion === 'expansion') {
+    const preguntas = [
+      '¿En qué momento de tu historia reconocés esta imagen?',
+      '¿Dónde aparece esta imagen en lo que estás viviendo hoy?',
+      '¿Qué posibilidad te abre esta imagen para lo que viene?'
+    ];
+    const pregunta = modo === 'compas'
+      ? 'Con respecto a tu consulta, ¿dónde reconocés este motivo?'
+      : preguntas[indice];
+    return (carta.nota || carta.alt) + ' ' + pregunta;
+  }
+  if (modo === 'compas') {
+    return indice === 0
+      ? 'Con respecto a tu consulta, esta carta pone el acento en ' + carta.hilo + '.'
+      : 'Tomá la fuerza de este arquetipo para ' + carta.gesto + '.';
+  }
+  if (indice === 0) return 'En tu historia asoma ' + carta.hilo + '. ¿Qué experiencia de antes te ayuda a reconocer esa huella?';
+  if (indice === 1) return 'Hoy podés mirar más de cerca ' + carta.hilo + '. Un gesto a tu alcance es ' + carta.gesto + '.';
+  return 'Una posibilidad para lo que viene nace de ' + carta.hilo + '. Si te animaras a ' + carta.gesto + ', ¿qué podría cambiar?';
+}
+
+function mostrarCarta(carta, indice) {
+  const titulo = modo === 'compas' ? ['De qué se trata', 'Cómo abordarlo'][indice] : posiciones[indice];
+  const articulo = elemento('article', 'lamina-lectura');
+  articulo.dataset.posicion = titulo;
+  const figura = elemento('div', 'grabado');
+  const img = elemento('img');
+  // En la expansión, la descripción de la escena ya está en el párrafo de lectura.
+  img.alt = carta.edicion !== 'expansion' && carta.alt ? carta.alt : 'Ilustración de ' + carta.nombre;
+  img.decoding = 'async';
+  img.addEventListener('error', () => {
+    figura.replaceChildren(elemento('span', 'aviso-imagen', 'La ilustración no pudo cargarse.'));
+  }, { once: true });
+  img.src = rutaProyecto(carta.imagen);
+  figura.append(img);
+  const copia = elemento('div', 'texto-carta');
+  const tipo = carta.palo
+    ? 'Arcano menor · ' + carta.palo + ' · Rango ' + Compas.rango(carta)
+    : 'Arcano mayor · ' + Compas.numeros[carta.numero];
+  copia.append(elemento('p', 'lugar', titulo), elemento('h3', '', carta.nombre),
+    elemento('p','tipo-carta', tipo), elemento('p','interpretacion', textoPosicion(carta, indice)));
+  if (carta.edicion === 'expansion') {
+    copia.append(elemento('p', 'edicion-carta', 'Expansión del mazo · Ilustración nueva.'));
+  } else if (carta.edicion === 'reconstruccion') {
+    copia.append(elemento('p', 'edicion-carta', 'Ilustración reconstruida a partir del diseño de Pablo.'));
+  }
+  if (carta.texto || carta.descripcion) {
+    const detalle = elemento('details', 'texto-baraja');
+    detalle.append(elemento('summary', '', 'Leer el texto de la carta'), elemento('p', '', descripcionCarta(carta)));
+    const claves = carta.clave || carta.palabras_clave;
+    if (claves) detalle.append(elemento('p', 'claves', claves));
+    copia.append(detalle);
+  }
+  articulo.append(figura, copia);
+  return articulo;
+}
+
+function revelar() {
+  fase = 'leida';
+  cartaActual = seleccion[0];
+  const alCompas = modo === 'compas';
+  $('#tituloResultado').textContent = alCompas ? 'Lo que marcó el compás' : 'Tu historia en tres cartas';
+  $('#cartasResultado').replaceChildren(...seleccion.map(mostrarCarta));
+  $('#cierreLectura').textContent = alCompas
+    ? 'Volvé a tu pregunta. Al mirar estas dos cartas juntas, ¿qué gesto tiene sentido para vos?'
+    : 'Recorré las tres cartas en orden. ¿Qué hilo viene de antes y qué parte de la historia podés escribir ahora?';
+  $('#resultado').hidden = false;
+  $('#accionesLectura').hidden = false;
+  Comentarios.abrir();
+  $('#apoyo').hidden = false;
+  $('#estadoLectura').textContent = 'Lectura lista. ' + seleccion.map(c => c.nombre).join('. ') + '.';
+  if (alCompas) {
+    const [menor, mayor] = seleccion;
+    $('#marcasCompas').textContent = 'Mayor ' + Compas.numeros[mayor.numero] + ' · ' +
+      Compas.rangos[Compas.rango(menor) - 1] + ' de ' + menor.palo;
+    $('#leerCompas').hidden = false;
+    $('#leerCompas').focus({ preventScroll: true });
+  } else enfocar($('#tituloResultado'));
+}
+
+function desplegar() {
+  cartasRitual = mezclarYTomar(cartasCache, 7);
   const deck = $('#ritualDeck');
-  const question = $('#ritualQuestion');
-
-  if (!ritual || !deck || !question) return;
-
-  question.textContent = preguntaActual
-    ? `Tu pregunta: “${preguntaActual}”`
-    : 'No escribiste una pregunta. Dejá que la carta abra una mirada para hoy.';
-
-  deck.innerHTML = cartasRitual.map((carta, index) => {
-    const imagen = rutaProyecto(carta.imagen || '');
-    return `
-      <button class="ritual-card" type="button" data-card-index="${index}" style="--delay:${index * 60}ms" aria-label="Elegir carta ${index + 1}">
-        <span class="ritual-card-inner">
-          <span class="ritual-card-back" aria-hidden="true"><span>✦</span></span>
-          <span class="ritual-card-front" aria-hidden="true">
-            <img src="${escapeHtml(imagen)}" alt="" loading="eager">
-          </span>
-        </span>
-      </button>
-    `;
-  }).join('');
-
-  deck.querySelectorAll('.ritual-card').forEach((button) => {
-    button.addEventListener('click', () => {
-      const index = Number(button.dataset.cardIndex);
-      elegirCarta(index, button);
+  deck.replaceChildren();
+  cartasRitual.forEach((carta, index) => {
+    const boton = elemento('button', 'ritual-card');
+    boton.type = 'button';
+    boton.setAttribute('aria-label', 'Elegir carta ' + (index + 1) + ' de 7');
+    boton.style.setProperty('--delay', index * 35 + 'ms');
+    const interior = elemento('span','ritual-card-inner');
+    interior.setAttribute('aria-hidden','true');
+    const dorso = elemento('span','ritual-card-back');
+    dorso.append(elemento('span', '', '✦'));
+    const frente = elemento('span','ritual-card-front');
+    interior.append(dorso, frente);
+    boton.append(interior);
+    boton.addEventListener('click', () => {
+      if (fase !== 'eligiendo' || boton.disabled) return;
+      const posicion = posiciones[seleccion.length];
+      seleccion.push(carta);
+      boton.disabled = true;
+      boton.classList.add('is-chosen');
+      boton.setAttribute('aria-label', posicion + ' · ' + carta.nombre);
+      const img = elemento('img');
+      img.alt = '';
+      img.src = rutaProyecto(carta.imagen);
+      frente.append(img);
+      if (seleccion.length === 3) {
+        fase = 'revelando';
+        [...deck.children].forEach(b => { b.disabled = true; });
+        $('#pasoTres').textContent = 'Las tres cartas están sobre la mesa.';
+        const actual = turno;
+        const espera = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 560;
+        pausa = window.setTimeout(() => { if (turno === actual) revelar(); }, espera);
+        return;
+      }
+      $('#pasoTres').textContent = posiciones[seleccion.length] + ' · Elegí otra carta';
+      $('#estadoLectura').textContent = posicion + ' · ' + carta.nombre + '. ' + $('#pasoTres').textContent;
+      enfocar(deck.querySelector('button:enabled'));
     });
+    deck.append(boton);
   });
-
-  ritual.hidden = false;
-  ritual.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  fase = 'eligiendo';
+  $('#pasoTres').textContent = 'Pasado · Elegí la primera carta';
+  $('#estadoLectura').textContent = $('#pasoTres').textContent;
+  enfocar(deck.firstElementChild);
 }
 
 async function prepararRitual() {
-  const preguntaEl = $('#pregunta');
+  if (fase !== 'entrada' || !modo) return;
+  const actual = turno;
+  fase = 'preparando';
   const boton = $('#botonTirada');
-
-  if (!preguntaEl || !boton) return;
-
-  preguntaActual = preguntaEl.value.trim();
-  limpiarError();
-  limpiarLecturaVisual();
-  ritualLocked = false;
   boton.disabled = true;
   boton.textContent = 'Preparando…';
-
+  $('#formError').hidden = true;
   try {
-    const cartas = await cargarCartas();
-    cartasRitual = mezclarYTomar(cartas, 7);
-    cartaActual = null;
-    renderRitual();
-  } catch (error) {
-    console.error(error);
-    mostrarError('No pudimos abrir la baraja en este momento. Probá de nuevo en unos segundos.');
-  } finally {
-    boton.disabled = false;
-    boton.textContent = 'Comenzar mi tirada';
-  }
-}
-
-function elegirCarta(index, button) {
-  if (ritualLocked || !cartasRitual[index]) return;
-
-  ritualLocked = true;
-  cartaActual = cartasRitual[index];
-
-  const deck = $('#ritualDeck');
-  const ritual = $('#ritual');
-  const buttons = deck ? [...deck.querySelectorAll('.ritual-card')] : [];
-
-  buttons.forEach((item) => {
-    item.disabled = true;
-    if (item === button) item.classList.add('is-chosen');
-    else item.classList.add('is-fading');
-  });
-
-  if ('vibrate' in navigator) {
-    try { navigator.vibrate(18); } catch (_) { /* sin vibración disponible */ }
-  }
-
-  window.setTimeout(() => {
-    if (ritual) ritual.hidden = true;
-    renderCarta(cartaActual);
-    ritualLocked = false;
-  }, 920);
-}
-
-function cancelarRitual() {
-  const ritual = $('#ritual');
-  const deck = $('#ritualDeck');
-  const pregunta = $('#pregunta');
-
-  ritualLocked = false;
-  cartasRitual = [];
-  cartaActual = null;
-
-  if (ritual) ritual.hidden = true;
-  if (deck) deck.innerHTML = '';
-  if (pregunta) {
-    pregunta.focus();
-    pregunta.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-}
-
-async function compartirCarta() {
-  if (!cartaActual) return;
-
-  const texto = `Me salió ${cartaActual.nombre || 'una carta'} en Tarot Argentino — tarotargentino.ar`;
-  const data = {
-    title: 'Tarot Argentino',
-    text: texto,
-    url: window.location.origin
-  };
-
-  try {
-    if (navigator.share) {
-      await navigator.share(data);
+    const mazo = await cargarCartas();
+    if (actual !== turno) return;
+    const pregunta = $('#pregunta').value.trim();
+    $('#preparar').hidden = true;
+    if (pregunta) {
+      $('#preguntaLectura').textContent = 'Tu pregunta · ' + pregunta;
+      $('#preguntaLectura').hidden = false;
+    }
+    if (modo === 'tres-cartas') {
+      desplegar();
       return;
     }
+    const elegir = lista => lista[Math.floor(Math.random() * lista.length)];
+    seleccion = [elegir(mazo.menores), elegir(mazo.mayores)];
+    fase = 'girando';
+    $('#estadoLectura').textContent = 'El compás está girando.';
+    $('#compas').scrollIntoView({ behavior: 'instant', block: 'nearest' });
+    await Compas.girar(...seleccion);
+    if (actual === turno) revelar();
+  } catch (error) {
+    if (actual !== turno) return;
+    fase = 'entrada';
+    $('#preparar').hidden = false;
+    boton.disabled = false;
+    boton.textContent = modos[modo].accion;
+    $('#formError').textContent = 'No pudimos abrir la baraja. Probá de nuevo en un momento.';
+    $('#formError').hidden = false;
+    console.error('No se pudo preparar la lectura.', error);
+  }
+}
 
-    await navigator.clipboard.writeText(`${texto} ${window.location.origin}`);
-    const boton = $('#shareButton');
-    if (boton) {
-      const anterior = boton.textContent;
-      boton.textContent = 'Enlace copiado';
-      setTimeout(() => { boton.textContent = anterior; }, 1800);
+async function compartir() {
+  if (fase !== 'leida') return;
+  const actual = turno;
+  const texto = modos[modo].titulo + ' · ' + seleccion.map(c => c.nombre).join(' · ');
+  const url = location.origin + '/#' + modo;
+  try {
+    if (navigator.share) await navigator.share({ title: 'Tarot Argentino', text: texto, url });
+    else {
+      await navigator.clipboard.writeText(texto + ' ' + url);
+      if (actual === turno) $('#estadoCompartir').textContent = 'Cartas y enlace copiados.';
     }
   } catch (error) {
-    if (error?.name !== 'AbortError') console.error('No se pudo compartir:', error);
+    if (actual === turno && error.name !== 'AbortError') {
+      $('#estadoCompartir').textContent = 'Podés copiar este enlace. ' + url;
+    }
   }
 }
 
-function reiniciarLectura() {
-  cartaActual = null;
-  cartasRitual = [];
-  preguntaActual = '';
-  ritualLocked = false;
-
-  const ritual = $('#ritual');
-  const deck = $('#ritualDeck');
-  const pregunta = $('#pregunta');
-
-  limpiarLecturaVisual();
-  if (ritual) ritual.hidden = true;
-  if (deck) deck.innerHTML = '';
-
-  if (pregunta) {
-    pregunta.value = '';
-    pregunta.focus();
-  }
-
-  limpiarError();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-document.addEventListener('DOMContentLoaded', async () => {
-  const form = $('#formTarot');
-  const shareButton = $('#shareButton');
-  const resetButton = $('#resetButton');
-  const ritualCancel = $('#ritualCancel');
-  const deckCount = $('#deckCount');
-
-  if (form) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      prepararRitual();
-    });
-  }
-
-  if (shareButton) shareButton.addEventListener('click', compartirCarta);
-  if (resetButton) resetButton.addEventListener('click', reiniciarLectura);
-  if (ritualCancel) ritualCancel.addEventListener('click', cancelarRitual);
-
-  try {
-    const cartas = await cargarCartas();
-    if (deckCount) deckCount.textContent = `${cartas.length} cartas disponibles hoy`;
-  } catch (error) {
-    console.error('No se pudo precargar la baraja:', error);
-  }
+window.addEventListener('hashchange', () => abrirRuta());
+document.addEventListener('DOMContentLoaded', () => {
+  if (!['tarotargentino.ar', 'www.tarotargentino.ar'].includes(location.hostname)) $('#taPrefs').hidden = true;
+  $('#botonTirada').addEventListener('click', prepararRitual);
+  $('#pregunta').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); prepararRitual(); }
+  });
+  $('#shareButton').addEventListener('click', compartir);
+  $('#resetButton').addEventListener('click', () => { location.hash = 'inicio'; });
+  $('#leerCompas').addEventListener('click', () => enfocar($('#tituloResultado')));
+  abrirRuta(true);
 });
