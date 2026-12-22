@@ -346,7 +346,9 @@
     "numero": 5,
     "nombre": "5 de Bastos",
     "nota": "Competencia. Cactus andinos.",
-    "ilustracionPendiente": true
+    "imagen": "assets/bastos/05-de-bastos.webp",
+    "alt": "Un cardón de cinco ramas espinosas crece en una maceta de terracota.",
+    "edicion": "reconstruccion"
   },
   {
     "palo": "bastos",
@@ -401,25 +403,33 @@
     "palo": "bastos",
     "numero": 13,
     "nombre": "Reina de Bastos",
-    "ilustracionPendiente": true
+    "imagen": "assets/bastos/13-de-bastos.webp",
+    "alt": "Una viverista sostiene un plantín de ceibo a orillas del Paraná.",
+    "edicion": "expansion"
   },
   {
     "palo": "bastos",
     "numero": 14,
     "nombre": "Rey de Bastos",
-    "ilustracionPendiente": true
+    "imagen": "assets/bastos/14-de-bastos.webp",
+    "alt": "Un guardabosque apoya su vara junto a un quebracho colorado.",
+    "edicion": "expansion"
   },
   {
     "palo": "copas",
     "numero": 13,
     "nombre": "Reina de Copas",
-    "ilustracionPendiente": true
+    "imagen": "assets/copas/13-de-copas.webp",
+    "alt": "Una enóloga mira la luz a través de una copa de malbec.",
+    "edicion": "expansion"
   },
   {
     "palo": "copas",
     "numero": 14,
     "nombre": "Rey de Copas",
-    "ilustracionPendiente": true
+    "imagen": "assets/copas/14-de-copas.webp",
+    "alt": "Un bodeguero sirve una copa frente a los toneles de una cava.",
+    "edicion": "expansion"
   },
   {
     "palo": "espadas",
@@ -509,13 +519,17 @@
     "palo": "espadas",
     "numero": 13,
     "nombre": "Reina de Espadas",
-    "ilustracionPendiente": true
+    "imagen": "assets/espadas/13-de-espadas.webp",
+    "alt": "Una bandoneonista abre el fuelle bajo una lámpara de la milonga.",
+    "edicion": "expansion"
   },
   {
     "palo": "espadas",
     "numero": 14,
     "nombre": "Rey de Espadas",
-    "ilustracionPendiente": true
+    "imagen": "assets/espadas/14-de-espadas.webp",
+    "alt": "Una pareja de milongueros hace una pausa sobre el piso en damero.",
+    "edicion": "expansion"
   },
   {
     "palo": "oros",
@@ -605,12 +619,16 @@
     "palo": "oros",
     "numero": 13,
     "nombre": "Reina de Oros",
-    "ilustracionPendiente": true
+    "imagen": "assets/oros/13-de-oros.webp",
+    "alt": "Una platera cincela una flor de ceibo en un medallón.",
+    "edicion": "expansion"
   },
   {
     "palo": "oros",
     "numero": 14,
     "nombre": "Rey de Oros",
-    "ilustracionPendiente": true
+    "imagen": "assets/oros/14-de-oros.webp",
+    "alt": "Un acuñador examina una moneda frente al volante de su prensa.",
+    "edicion": "expansion"
   }
 ]

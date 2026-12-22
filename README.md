@@ -29,14 +29,18 @@ Embudo de producto:
 
 La baraja sortea 22 mayores y 56 menores. Se conservan las ilustraciones, textos y el orden histórico de los primeros 37 registros. Para los demás menores se cotejaron las láminas del mazo de Pablo con su [cuaderno Tarot Argento](https://docs.google.com/document/d/1GQCo0KPQh6KE6MsyT3pbw1p1tvRlKXoX81zhCJU6dpQ/edit). Las nuevas imágenes WebP conservan el cuadro completo.
 
-| Palo | Ilustraciones verificadas por rango | Ilustración pendiente |
-| --- | --- | --- |
-| Bastos | 1–4 y 6–12 | 5, 13 y 14 |
-| Copas | 1–12 | 13 y 14 |
-| Espadas | 1–12 | 13 y 14 |
-| Oros | 1–12 | 13 y 14 |
+| Palo | Láminas históricas conservadas o recuperadas | Reconstrucción | Expansión de esta edición |
+| --- | --- | --- | --- |
+| Bastos | 1–4 y 6–12 | 5 | 13 y 14 |
+| Copas | 1–12 | — | 13 y 14 |
+| Espadas | 1–12 | — | 13 y 14 |
+| Oros | 1–12 | — | 13 y 14 |
 
-El 8 de Bastos lleva el maracuyá. El 5 de Bastos conserva el apunte sobre los cactus andinos. Los ocho rangos 13 y 14 aguardan tanto una lámina como un texto del autor. Cuando aparece una carta pendiente, la lectura indica qué material falta y conserva la posición sorteada. El cacique guaraní corresponde al 12 de Bastos y la lámina del costo de la victoria al 5 de Espadas. Para el 7 de Bastos se usa la acacia del cuaderno.
+Las 78 cartas tienen ilustración. Los 22 mayores y 47 menores conservan el arte histórico. El 8 de Bastos muestra el maracuyá y el 7, la acacia del cuaderno. El 12 de Bastos es el cacique guaraní, el 5 de Espadas representa el costo de la victoria y el 12 de Oros conserva el Rey del Truco.
+
+Para el 5 de Bastos se reconstruyó la consigna que aprobó Pablo en 2024, un único cardón de cinco ramas espinosas en una maceta pequeña. La lectura conserva su apunte «Competencia. Cactus andinos.».
+
+La lista histórica de cada palo llega al 12. Las ocho figuras de rangos 13 y 14 amplían el mazo para esta edición. Se reconocen al pie de su lectura por la leyenda «Expansión del mazo». Cada una tiene una escena propia y una pregunta abierta según su posición. Las descripciones de las escenas son editoriales. El cuaderno del autor llega al rango 12. [Ver las láminas y las consignas de ilustración](docs/laminas-de-esta-edicion.md).
 
 La pregunta se queda en el navegador. Compartir incluye los nombres de las cartas y el enlace de la modalidad. Al pie de ambas lecturas se puede conversar por WhatsApp, dejar un comentario y colaborar mediante Mercado Pago.
 

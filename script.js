@@ -45,9 +45,12 @@ function clasificar(cartas) {
   const palos = new Set(menores.map(c => c.palo + '-' + Compas.rango(c)));
   const faltanMayores = Compas.numeros.some((_, n) => !indices.has(n));
   const faltanMenores = Compas.palos.some(palo => Compas.rangos.some((_, n) => !palos.has(palo + '-' + (n + 1))));
-  if (mayores.length !== 22 || menores.length !== 56 || faltanMayores || faltanMenores ||
-      cartas.some(c => !c.nombre || (!c.imagen && !(c.palo && c.ilustracionPendiente)) ||
-        (!c.ilustracionPendiente && !c.nota && !(descripcionCarta(c) && c.hilo && c.gesto)))) {
+  const sinLectura = cartas.some(c => {
+    if (!c.nombre || !c.imagen) return true;
+    if (c.edicion === 'expansion') return !c.palo || ![13, 14].includes(Compas.rango(c)) || !c.alt;
+    return !c.nota && !(descripcionCarta(c) && c.hilo && c.gesto);
+  });
+  if (mayores.length !== 22 || menores.length !== 56 || faltanMayores || faltanMenores || sinLectura) {
     throw new Error('La baraja no reúne los 22 mayores y los 56 menores con sus lecturas.');
   }
   return { mayores, menores };
@@ -56,7 +59,7 @@ function clasificar(cartas) {
 async function cargarCartas() {
   if (baraja) return baraja;
   if (!carga) {
-    carga = fetch(BASE_PATH + 'cartas.json?v=compas-2').then(async respuesta => {
+    carga = fetch(BASE_PATH + 'cartas.json?v=compas-3').then(async respuesta => {
       if (!respuesta.ok) throw new Error('No se pudo abrir la baraja.');
       const cartas = await respuesta.json();
       baraja = clasificar(cartas);
@@ -148,7 +151,7 @@ function abrirRuta(inicial = false) {
 }
 
 function textoPosicion(carta, indice) {
-  if (carta.nota) {
+  if (carta.nota || carta.edicion === 'expansion') {
     const preguntas = [
       '¿En qué momento de tu historia reconocés esta imagen?',
       '¿Dónde aparece esta imagen en lo que estás viviendo hoy?',
@@ -157,9 +160,8 @@ function textoPosicion(carta, indice) {
     const pregunta = modo === 'compas'
       ? 'Con respecto a tu consulta, ¿dónde reconocés este motivo?'
       : preguntas[indice];
-    return carta.nota + ' ' + pregunta;
+    return (carta.nota || carta.alt) + ' ' + pregunta;
   }
-  if (!descripcionCarta(carta)) return 'El texto de esta carta todavía no está disponible en esta edición.';
   if (modo === 'compas') {
     return indice === 0
       ? 'Con respecto a tu consulta, esta carta pone el acento en ' + carta.hilo + '.'
@@ -175,24 +177,23 @@ function mostrarCarta(carta, indice) {
   const articulo = elemento('article', 'lamina-lectura');
   articulo.dataset.posicion = titulo;
   const figura = elemento('div', 'grabado');
-  if (carta.imagen) {
-    const img = elemento('img');
-    img.alt = 'Ilustración de ' + carta.nombre;
-    img.decoding = 'async';
-    img.addEventListener('error', () => {
-      figura.replaceChildren(elemento('span', 'aviso-imagen', 'La ilustración no pudo cargarse.'));
-    }, { once: true });
-    img.src = rutaProyecto(carta.imagen);
-    figura.append(img);
-  } else {
-    articulo.classList.add('sin-lamina');
-  }
+  const img = elemento('img');
+  // En la expansión, la descripción de la escena ya está en el párrafo de lectura.
+  img.alt = carta.edicion !== 'expansion' && carta.alt ? carta.alt : 'Ilustración de ' + carta.nombre;
+  img.decoding = 'async';
+  img.addEventListener('error', () => {
+    figura.replaceChildren(elemento('span', 'aviso-imagen', 'La ilustración no pudo cargarse.'));
+  }, { once: true });
+  img.src = rutaProyecto(carta.imagen);
+  figura.append(img);
   const copia = elemento('div', 'texto-carta');
   const tipo = carta.palo ? 'Arcano menor · ' + carta.palo : 'Arcano mayor · ' + Compas.numeros[carta.numero];
   copia.append(elemento('p', 'lugar', titulo), elemento('h3', '', carta.nombre),
     elemento('p','tipo-carta', tipo), elemento('p','interpretacion', textoPosicion(carta, indice)));
-  if (carta.ilustracionPendiente) {
-    copia.append(elemento('p', 'edicion-pendiente', 'Ilustración original pendiente.'));
+  if (carta.edicion === 'expansion') {
+    copia.append(elemento('p', 'edicion-carta', 'Expansión del mazo · Ilustración nueva.'));
+  } else if (carta.edicion === 'reconstruccion') {
+    copia.append(elemento('p', 'edicion-carta', 'Ilustración reconstruida a partir del diseño de Pablo.'));
   }
   if (carta.texto || carta.descripcion) {
     const detalle = elemento('details', 'texto-baraja');
@@ -201,8 +202,7 @@ function mostrarCarta(carta, indice) {
     if (claves) detalle.append(elemento('p', 'claves', claves));
     copia.append(detalle);
   }
-  if (carta.imagen) articulo.append(figura);
-  articulo.append(copia);
+  articulo.append(figura, copia);
   return articulo;
 }
 
@@ -252,14 +252,10 @@ function desplegar() {
       boton.disabled = true;
       boton.classList.add('is-chosen');
       boton.setAttribute('aria-label', posicion + ' · ' + carta.nombre);
-      if (carta.imagen) {
-        const img = elemento('img');
-        img.alt = '';
-        img.src = rutaProyecto(carta.imagen);
-        frente.append(img);
-      } else {
-        frente.append(elemento('span', 'rango-pendiente', carta.nombre));
-      }
+      const img = elemento('img');
+      img.alt = '';
+      img.src = rutaProyecto(carta.imagen);
+      frente.append(img);
       if (seleccion.length === 3) {
         fase = 'revelando';
         [...deck.children].forEach(b => { b.disabled = true; });

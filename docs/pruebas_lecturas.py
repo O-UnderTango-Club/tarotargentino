@@ -199,16 +199,19 @@ def casos_instrumento(navegador):
     }""")
     assert cantidad == 1232 and not errores
     laminas = [c["imagen"] for c in CARTAS if c.get("imagen")]
-    assert len(laminas)==len(set(laminas))==69
-    assert len([c for c in MENORES if c.get("imagen")])==47
+    assert len(laminas)==len(set(laminas))==78
+    assert len([c for c in MENORES if c.get("imagen")])==56
     assert all(ruta.endswith((".webp",".jpg")) and ruta.startswith("assets/") for ruta in laminas)
     p.set_content('<img id="prueba" width="180" height="250" alt="">')
     for ruta in laminas:
         assert p.locator("#prueba").evaluate("async (img,url)=>{img.src=url;await img.decode();return img.naturalWidth>0}", URL+"tarot/"+ruta)
-    pendientes={(c["palo"],c["numero"]) for c in MENORES if c.get("ilustracionPendiente")}
-    assert pendientes == {("bastos",5)} | {(p,n) for p in ("bastos","copas","espadas","oros") for n in (13,14)}
+    expansiones = {(c["palo"], c["numero"]) for c in MENORES if c.get("edicion") == "expansion"}
+    assert expansiones == {(palo, rango) for palo in ("bastos","copas","espadas","oros") for rango in (13,14)}
+    reconstrucciones = [c for c in CARTAS if c.get("edicion") == "reconstruccion"]
+    assert [(c["palo"], c["numero"]) for c in reconstrucciones] == [("bastos",5)]
+    assert sum("edicion" not in c for c in CARTAS) == 69
     ctx.close()
-    print("OK 1.232 pares bajo el índice, 69 láminas originales y 9 menores con ilustración pendiente")
+    print("OK 1.232 pares bajo el índice y 78 imágenes distintas decodificadas, incluidas las 56 de menores")
 
 
 def consentimiento_y_cancelacion(navegador):
@@ -247,28 +250,60 @@ def consentimiento_y_cancelacion(navegador):
 
 
 
-def casos_pendientes(navegador):
+def casos_de_edicion(navegador):
     ctx, p, _, peticiones, errores = preparar(navegador, 390, reducido=True)
     p.goto(URL + "#compas")
     p.locator("#taNo").click()
-    for rango in (5,13):
-        c = next(c for c in MENORES if c["palo"]=="bastos" and c["numero"]==rango)
+    oros12 = next(c for c in MENORES if c["palo"] == "oros" and c["numero"] == 12)
+    cartas = [c for c in MENORES if "edicion" in c] + [oros12]
+    for c in cartas:
         im = MENORES.index(c)
-        p.evaluate("v=>{const numeros=[v,0],original=Math.random;Math.random=()=>numeros.length?numeros.shift():original()}", (im+.1)/56)
+        p.evaluate("v=>{const ns=[v,0],rnd=Math.random;Math.random=()=>ns.length?ns.shift():rnd()}", (im+.1)/56)
         p.locator("#botonTirada").click()
         expect(p.locator("#resultado")).to_be_visible()
         carta = p.locator(".lamina-lectura").first
         expect(carta.locator("h3")).to_have_text(c["nombre"])
-        expect(carta.locator("img")).to_have_count(0)
-        expect(carta).to_contain_text("Ilustración original pendiente")
-        expect(carta.locator(".interpretacion")).to_contain_text("Cactus andinos" if rango==5 else "texto de esta carta todavía")
-        assert verificar_marcas(p)==[0,rango-1,0]
+        expect(carta.locator("img")).to_have_attribute("src","/tarot/"+c["imagen"])
+        assert carta.locator("img").evaluate("async i => {await i.decode(); return i.naturalWidth>0}")
+        assert verificar_marcas(p) == [0,c["numero"]-1,["bastos","copas","espadas","oros"].index(c["palo"])]
+        if c is oros12:
+            expect(carta.locator(".edicion-carta")).to_have_count(0)
+            expect(carta.locator(".interpretacion")).to_contain_text("Rey del truco.")
+            assert c["imagen"] == "assets/oros/12-de-oros.webp"
+        elif c["edicion"] == "reconstruccion":
+            expect(carta.locator(".edicion-carta")).to_contain_text("reconstruida a partir del diseño de Pablo")
+            expect(carta.locator(".interpretacion")).to_contain_text("Competencia. Cactus andinos.")
+            expect(carta.locator("img")).to_have_attribute("alt",c["alt"])
+            if CAPTURAS:
+                carta.screenshot(path=str(Path(CAPTURAS)/"resultado-5-de-bastos.png"))
+        else:
+            expect(carta.locator(".edicion-carta")).to_contain_text("Expansión del mazo")
+            expect(carta.locator(".interpretacion")).to_contain_text(c["alt"])
+            expect(carta.locator("details")).to_have_count(0)
+            assert not any(k in c for k in ("nota","descripcion","texto","hilo","gesto"))
+        expect(carta.locator(".interpretacion")).to_contain_text("Con respecto a tu consulta")
         p.locator("#resetButton").click()
-        expect(p.locator("#inicio")).to_be_visible()
         p.get_by_role("link",name="Consulta al compás",exact=False).click()
+    p.goto(URL + "#tres-cartas")
+    elegidas = [next(c for c in MENORES if c["palo"] == palo and c["numero"] == rango)
+                for palo, rango in (("oros",13), ("espadas",14), ("bastos",5))]
+    # Orientar sólo el sorteo de los primeros tres dorsos del abanico.
+    indices = [CARTAS.index(c) for c in elegidas]
+    valores = [(j-i+.1)/(len(CARTAS)-i) for i,j in enumerate(indices)]
+    p.evaluate("ns=>{const rnd=Math.random;Math.random=()=>ns.length?ns.shift():rnd()}",valores)
+    p.locator("#botonTirada").click()
+    for i in range(3):
+        p.locator("#ritualDeck button").nth(i).click()
+    expect(p.locator("#resultado")).to_be_visible()
+    for i,(c,tiempo) in enumerate(zip(elegidas,["En qué momento de tu historia", "Dónde aparece", "Qué posibilidad"])):
+        carta=p.locator(".lamina-lectura").nth(i)
+        expect(carta.locator("h3")).to_have_text(c["nombre"])
+        expect(carta.locator(".interpretacion")).to_contain_text(tiempo)
+        expect(carta.locator(".edicion-carta")).to_be_visible()
+        expect(p.locator(".ritual-card-front img").nth(i)).to_have_attribute("src","/tarot/"+c["imagen"])
     assert not errores and not any("undefined" in url or "estampas/" in url for url in peticiones)
     ctx.close()
-    print("OK imágenes pendientes, nota auténtica del 5 de Bastos y alineación")
+    print("OK las nueve láminas en el compás, 12 de Oros histórico y las tres posiciones de la otra lectura")
 
 
 def comunidad_aislada(navegador):
@@ -326,7 +361,7 @@ if __name__ == "__main__":
             recorrido(navegador, ancho, reducido=ancho in (320,768))
         casos_instrumento(navegador)
         consentimiento_y_cancelacion(navegador)
-        casos_pendientes(navegador)
+        casos_de_edicion(navegador)
         if os.getenv("TAROT_PGLITE"):
             comunidad_aislada(navegador)
         navegador.close()
