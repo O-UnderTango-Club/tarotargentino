@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 
 const { PGlite } = await import(process.env.TAROT_PGLITE || '@electric-sql/pglite');
-const sql = await readFile(new URL('../supabase/migrations/20261222193000_comentarios_lectura.sql', import.meta.url), 'utf8');
+const sql = await readFile(new URL('../supabase/migrations/20261222194237_comentarios_lectura.sql', import.meta.url), 'utf8');
 const directorio = await mkdtemp(join(tmpdir(), 'comunidad-tarot-'));
 let db = new PGlite(directorio);
 await db.exec('create role anon; create role authenticated;');

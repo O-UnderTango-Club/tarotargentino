@@ -44,7 +44,7 @@ La pregunta se queda en el navegador. Compartir incluye los nombres de las carta
 
 Desde el editor de tablas del proyecto Supabase del sitio, elegí el esquema `tarot_comunidad`, abrí `comentarios` y filtrá por `estado = pendiente`. Leé la firma y el comentario. Cambiá el estado a `publicado` para mostrarlo en el cuaderno o a `retirado` para ocultarlo. También podés retirar uno publicado. La próxima carga refleja el cambio.
 
-La migración está en `supabase/migrations/20261222193000_comentarios_lectura.sql`. La tabla es privada. Dos funciones permiten enviar a revisión y leer los aprobados. El formulario únicamente transmite firma, comentario y un campo señuelo contra spam. Hay límites por firma y por volumen total. No se guardan correos, direcciones IP ni preguntas de tarot en esta tabla.
+La migración está en `supabase/migrations/20261222194237_comentarios_lectura.sql`. La tabla es privada. Dos funciones permiten enviar a revisión y leer los aprobados. El formulario únicamente transmite firma, comentario y un campo señuelo contra spam. Hay límites por firma y por volumen total. No se guardan correos, direcciones IP ni preguntas de tarot en esta tabla.
 
 ## Verificación
 
