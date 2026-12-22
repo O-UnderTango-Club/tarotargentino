@@ -29,7 +29,7 @@ let seleccion = [];
 let pausa = 0;
 
 function descripcionCarta(carta) {
-  return carta.texto || carta.descripcion;
+  return carta.texto || carta.descripcion || carta.nota;
 }
 
 function rutaProyecto(path) {
@@ -46,7 +46,8 @@ function clasificar(cartas) {
   const faltanMayores = Compas.numeros.some((_, n) => !indices.has(n));
   const faltanMenores = Compas.palos.some(palo => Compas.rangos.some((_, n) => !palos.has(palo + '-' + (n + 1))));
   if (mayores.length !== 22 || menores.length !== 56 || faltanMayores || faltanMenores ||
-      cartas.some(c => !c.nombre || !c.imagen || !descripcionCarta(c) || !c.hilo || !c.gesto)) {
+      cartas.some(c => !c.nombre || (!c.imagen && !(c.palo && c.ilustracionPendiente)) ||
+        (!c.ilustracionPendiente && !c.nota && !(descripcionCarta(c) && c.hilo && c.gesto)))) {
     throw new Error('La baraja no reúne los 22 mayores y los 56 menores con sus lecturas.');
   }
   return { mayores, menores };
@@ -55,7 +56,7 @@ function clasificar(cartas) {
 async function cargarCartas() {
   if (baraja) return baraja;
   if (!carga) {
-    carga = fetch(BASE_PATH + 'cartas.json?v=compas-1').then(async respuesta => {
+    carga = fetch(BASE_PATH + 'cartas.json?v=compas-2').then(async respuesta => {
       if (!respuesta.ok) throw new Error('No se pudo abrir la baraja.');
       const cartas = await respuesta.json();
       baraja = clasificar(cartas);
@@ -99,6 +100,7 @@ function limpiar() {
     const el = $('#' + id);
     if (!el.hidden) el.hidden = true;
   }
+  Comentarios.cerrar();
   $('#preparar').hidden = false;
   $('#botonTirada').disabled = false;
   $('#pregunta').value = '';
@@ -146,6 +148,18 @@ function abrirRuta(inicial = false) {
 }
 
 function textoPosicion(carta, indice) {
+  if (carta.nota) {
+    const preguntas = [
+      '¿En qué momento de tu historia reconocés esta imagen?',
+      '¿Dónde aparece esta imagen en lo que estás viviendo hoy?',
+      '¿Qué posibilidad te abre esta imagen para lo que viene?'
+    ];
+    const pregunta = modo === 'compas'
+      ? 'Con respecto a tu consulta, ¿dónde reconocés este motivo?'
+      : preguntas[indice];
+    return carta.nota + ' ' + pregunta;
+  }
+  if (!descripcionCarta(carta)) return 'El texto de esta carta todavía no está disponible en esta edición.';
   if (modo === 'compas') {
     return indice === 0
       ? 'Con respecto a tu consulta, esta carta pone el acento en ' + carta.hilo + '.'
@@ -161,24 +175,34 @@ function mostrarCarta(carta, indice) {
   const articulo = elemento('article', 'lamina-lectura');
   articulo.dataset.posicion = titulo;
   const figura = elemento('div', 'grabado');
-  const img = elemento('img');
-  img.alt = 'Ilustración de ' + carta.nombre + (carta.motivo ? ' · ' + carta.motivo : '');
-  img.decoding = 'async';
-  img.addEventListener('error', () => {
-    figura.replaceChildren(elemento('span', 'aviso-imagen', 'La ilustración no pudo cargarse.'));
-  }, { once: true });
-  img.src = rutaProyecto(carta.imagen);
-  figura.append(img);
+  if (carta.imagen) {
+    const img = elemento('img');
+    img.alt = 'Ilustración de ' + carta.nombre;
+    img.decoding = 'async';
+    img.addEventListener('error', () => {
+      figura.replaceChildren(elemento('span', 'aviso-imagen', 'La ilustración no pudo cargarse.'));
+    }, { once: true });
+    img.src = rutaProyecto(carta.imagen);
+    figura.append(img);
+  } else {
+    articulo.classList.add('sin-lamina');
+  }
   const copia = elemento('div', 'texto-carta');
   const tipo = carta.palo ? 'Arcano menor · ' + carta.palo : 'Arcano mayor · ' + Compas.numeros[carta.numero];
   copia.append(elemento('p', 'lugar', titulo), elemento('h3', '', carta.nombre),
     elemento('p','tipo-carta', tipo), elemento('p','interpretacion', textoPosicion(carta, indice)));
-  const detalle = elemento('details', 'texto-baraja');
-  detalle.append(elemento('summary', '', 'Leer el texto de la carta'), elemento('p', '', descripcionCarta(carta)));
-  const claves = carta.clave || carta.palabras_clave;
-  if (claves) detalle.append(elemento('p', 'claves', claves));
-  copia.append(detalle);
-  articulo.append(figura, copia);
+  if (carta.ilustracionPendiente) {
+    copia.append(elemento('p', 'edicion-pendiente', 'Ilustración original pendiente.'));
+  }
+  if (carta.texto || carta.descripcion) {
+    const detalle = elemento('details', 'texto-baraja');
+    detalle.append(elemento('summary', '', 'Leer el texto de la carta'), elemento('p', '', descripcionCarta(carta)));
+    const claves = carta.clave || carta.palabras_clave;
+    if (claves) detalle.append(elemento('p', 'claves', claves));
+    copia.append(detalle);
+  }
+  if (carta.imagen) articulo.append(figura);
+  articulo.append(copia);
   return articulo;
 }
 
@@ -189,10 +213,11 @@ function revelar() {
   $('#tituloResultado').textContent = alCompas ? 'Lo que marcó el compás' : 'Tu historia en tres cartas';
   $('#cartasResultado').replaceChildren(...seleccion.map(mostrarCarta));
   $('#cierreLectura').textContent = alCompas
-    ? 'Volvé a tu pregunta. Al mirar estas dos imágenes juntas, ¿qué gesto tiene sentido para vos?'
-    : 'Recorré las tres imágenes en orden. ¿Qué hilo viene de antes y qué parte de la historia podés escribir ahora?';
+    ? 'Volvé a tu pregunta. Al mirar estas dos cartas juntas, ¿qué gesto tiene sentido para vos?'
+    : 'Recorré las tres cartas en orden. ¿Qué hilo viene de antes y qué parte de la historia podés escribir ahora?';
   $('#resultado').hidden = false;
   $('#accionesLectura').hidden = false;
+  Comentarios.abrir();
   $('#apoyo').hidden = false;
   $('#estadoLectura').textContent = 'Lectura lista. ' + seleccion.map(c => c.nombre).join('. ') + '.';
   if (alCompas) {
@@ -227,10 +252,14 @@ function desplegar() {
       boton.disabled = true;
       boton.classList.add('is-chosen');
       boton.setAttribute('aria-label', posicion + ' · ' + carta.nombre);
-      const img = elemento('img');
-      img.alt = '';
-      img.src = rutaProyecto(carta.imagen);
-      frente.append(img);
+      if (carta.imagen) {
+        const img = elemento('img');
+        img.alt = '';
+        img.src = rutaProyecto(carta.imagen);
+        frente.append(img);
+      } else {
+        frente.append(elemento('span', 'rango-pendiente', carta.nombre));
+      }
       if (seleccion.length === 3) {
         fase = 'revelando';
         [...deck.children].forEach(b => { b.disabled = true; });

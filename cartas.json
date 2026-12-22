@@ -338,410 +338,279 @@
     "palo": "bastos",
     "numero": 4,
     "nombre": "4 de Bastos",
-    "motivo": "La enramada",
-    "imagen": "assets/estampas/bastos.svg#c4",
-    "descripcion": "Cuatro varas sostienen la sombra de un patio. Por una tarde la tarea puede esperar mientras alguien arrima otra silla.",
-    "hilo": "el descanso que un esfuerzo compartido hizo posible",
-    "gesto": "hacer lugar para celebrar un avance pequeño"
+    "nota": "Flores del ceibo. Descanso y gratitud.",
+    "imagen": "assets/bastos/04-de-bastos.webp"
   },
   {
     "palo": "bastos",
     "numero": 5,
     "nombre": "5 de Bastos",
-    "motivo": "El matorral",
-    "imagen": "assets/estampas/bastos.svg#c5",
-    "descripcion": "En el monte, varias ramas buscan la misma franja de luz. La fricción también cuenta algo sobre el espacio que le falta a cada una.",
-    "hilo": "el roce entre iniciativas distintas",
-    "gesto": "escuchar qué necesita cada persona antes de repartir tareas"
+    "nota": "Competencia. Cactus andinos.",
+    "ilustracionPendiente": true
   },
   {
     "palo": "bastos",
     "numero": 6,
     "nombre": "6 de Bastos",
-    "motivo": "El lapacho",
-    "imagen": "assets/estampas/bastos.svg#c6",
-    "descripcion": "Cuando florece el lapacho, hasta quien va de paso levanta la vista. Hay trabajos que recién se ven después de una larga temporada en silencio.",
-    "hilo": "el reconocimiento de una tarea sostenida",
-    "gesto": "agradecer por su nombre a quien te ayudó a llegar"
+    "nota": "La victoria y el reconocimiento de los lapachos.",
+    "imagen": "assets/bastos/06-de-bastos.webp"
   },
   {
     "palo": "bastos",
     "numero": 7,
     "nombre": "7 de Bastos",
-    "motivo": "La barranca",
-    "imagen": "assets/estampas/bastos.svg#c7",
-    "descripcion": "Las raíces que asoman en la barranca le dan al árbol un punto de apoyo. Sostener tu lugar puede empezar por saber dónde pisás.",
-    "hilo": "el cuidado de tu propio terreno",
-    "gesto": "elegir qué límite querés explicar con calma"
+    "nota": "La defensa y la firmeza del árbol de acacia.",
+    "imagen": "assets/bastos/07-de-bastos.webp"
   },
   {
     "palo": "bastos",
     "numero": 8,
     "nombre": "8 de Bastos",
-    "motivo": "Las semillas al viento",
-    "imagen": "assets/estampas/bastos.svg#c8",
-    "descripcion": "Un soplo levanta las semillas de un palo borracho. Cuando el aire cambia, una idea que parecía quieta puede viajar lejos.",
-    "hilo": "el momento de poner algo en circulación",
-    "gesto": "hacer llegar una propuesta breve a quien pueda escucharla"
+    "nota": "Rapidez y dinamismo del maracuyá.",
+    "imagen": "assets/bastos/08-de-bastos.webp"
   },
   {
     "palo": "bastos",
     "numero": 9,
     "nombre": "9 de Bastos",
-    "motivo": "El caldén",
-    "imagen": "assets/estampas/bastos.svg#c9",
-    "descripcion": "En la corteza del caldén quedan las marcas de otras sequías. La resistencia también se aprende guardando agua y buscando reparo.",
-    "hilo": "el cansancio de venir sosteniendo mucho",
-    "gesto": "reconocer qué esfuerzo podrías compartir esta semana"
+    "nota": "La perseverancia del palo rosa.",
+    "imagen": "assets/bastos/09-de-bastos.webp"
   },
   {
     "palo": "bastos",
     "numero": 10,
     "nombre": "10 de Bastos",
-    "motivo": "La leña",
-    "imagen": "assets/estampas/bastos.svg#c10",
-    "descripcion": "Un atado de leña calienta la casa, pero pesa antes de llegar. En el camino hay tiempo para cambiarlo de hombro o pedir una mano.",
-    "hilo": "la carga que se acumuló de a poco",
-    "gesto": "separar una tarea que pueda hacer otra persona"
+    "nota": "El esforzado mensú.",
+    "imagen": "assets/bastos/10-de-bastos.webp"
   },
   {
     "palo": "bastos",
     "numero": 11,
     "nombre": "Sota de Bastos",
-    "motivo": "El brote",
-    "imagen": "assets/estampas/bastos.svg#c11",
-    "descripcion": "Sale un brote entre las baldosas. Su hallazgo es modesto y sin embargo cambia lo que se puede imaginar de ese patio.",
-    "hilo": "la curiosidad de quien recién empieza",
-    "gesto": "ensayar una versión chica de tu idea"
+    "nota": "El gaucho en la exploración.",
+    "imagen": "assets/bastos/11-de-bastos.webp"
   },
   {
     "palo": "bastos",
     "numero": 12,
     "nombre": "Caballo de Bastos",
-    "motivo": "El viento zonda",
-    "imagen": "assets/estampas/bastos.svg#c12",
-    "descripcion": "El zonda baja por la ladera y hasta los álamos cambian de postura. El entusiasmo trae movimiento y también pide atención al terreno.",
-    "hilo": "el ímpetu que busca por dónde avanzar",
-    "gesto": "hacer una pausa para elegir dónde poner esa energía"
+    "nota": "Cacique guaraní.",
+    "imagen": "assets/bastos/12-de-bastos.webp"
   },
   {
     "palo": "bastos",
     "numero": 13,
     "nombre": "Reina de Bastos",
-    "motivo": "El ceibo",
-    "imagen": "assets/estampas/bastos.svg#c13",
-    "descripcion": "El ceibo florece a la orilla del agua y su sombra alcanza más allá del tronco. Hay maneras de alentar que dejan crecer a cada cual a su ritmo.",
-    "hilo": "la generosidad de acompañar sin dirigir",
-    "gesto": "dar aliento y preguntarle a la otra persona qué quiere intentar"
+    "ilustracionPendiente": true
   },
   {
     "palo": "bastos",
     "numero": 14,
     "nombre": "Rey de Bastos",
-    "motivo": "El quebracho",
-    "imagen": "assets/estampas/bastos.svg#c14",
-    "descripcion": "El quebracho crece despacio y sostiene su copa con madera firme. Conducir un proyecto pide esa mezcla de paciencia y dirección.",
-    "hilo": "la responsabilidad de orientar un esfuerzo común",
-    "gesto": "acordar un rumbo y dejar margen para que otros aporten"
+    "ilustracionPendiente": true
   },
   {
     "palo": "copas",
     "numero": 13,
     "nombre": "Reina de Copas",
-    "motivo": "La cava",
-    "imagen": "assets/estampas/copas.svg#c13",
-    "descripcion": "En la frescura de la cava, una copa alcanza para reconocer muchos matices. Escuchar así es darle tiempo a lo que todavía no tiene palabras.",
-    "hilo": "la escucha atenta de una emoción",
-    "gesto": "acompañar a alguien sin apurarte a ofrecer una solución"
+    "ilustracionPendiente": true
   },
   {
     "palo": "copas",
     "numero": 14,
     "nombre": "Rey de Copas",
-    "motivo": "La última copa",
-    "imagen": "assets/estampas/copas.svg#c14",
-    "descripcion": "Al terminar la vendimia queda quien sirve la última copa y se sienta a escuchar. La experiencia puede contener una emoción intensa y darle cauce.",
-    "hilo": "la serenidad que hace lugar a lo que sentís",
-    "gesto": "expresar un sentimiento sin pedir que se resuelva enseguida"
+    "ilustracionPendiente": true
   },
   {
     "palo": "espadas",
     "numero": 1,
     "nombre": "As de Espadas",
-    "motivo": "La primera nota",
-    "imagen": "assets/estampas/espadas.svg#c1",
-    "descripcion": "La primera nota de un fueye corta el murmullo de la sala. A veces basta una frase bien elegida para que algo confuso adquiera forma.",
-    "hilo": "la claridad de una palabra precisa",
-    "gesto": "escribir en una frase lo que querés decir"
+    "nota": "El tango en todo su esplendor.",
+    "imagen": "assets/espadas/01-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 2,
     "nombre": "2 de Espadas",
-    "motivo": "La pausa",
-    "imagen": "assets/estampas/espadas.svg#c2",
-    "descripcion": "Dos bailarines esperan la entrada del compás. Quedarse quieto un instante también es una forma de escuchar por dónde seguir.",
-    "hilo": "la pausa entre dos alternativas",
-    "gesto": "darte un momento para escuchar qué te pasa con cada opción"
+    "nota": "Encrucijada para mejorar.",
+    "imagen": "assets/espadas/02-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 3,
     "nombre": "3 de Espadas",
-    "motivo": "La letra ausente",
-    "imagen": "assets/estampas/espadas.svg#c3",
-    "descripcion": "Queda una silla vacía junto al cantor. Una pena puede oírse también en el verso que cuesta terminar.",
-    "hilo": "la palabra que falta después de una herida",
-    "gesto": "darle lugar a lo que dolió en una conversación de confianza"
+    "nota": "Introspección.",
+    "imagen": "assets/espadas/03-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 4,
     "nombre": "4 de Espadas",
-    "motivo": "El intervalo",
-    "imagen": "assets/estampas/espadas.svg#c4",
-    "descripcion": "En el intervalo, el bandoneón descansa cerrado sobre las rodillas. Hasta la música necesita un poco de silencio entre dos entradas.",
-    "hilo": "la necesidad de una tregua",
-    "gesto": "reservar un momento del día sin exigirte una respuesta"
+    "nota": "Un solo cuerpo de cuatro piernas.",
+    "imagen": "assets/espadas/04-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 5,
     "nombre": "5 de Espadas",
-    "motivo": "El contrapunto",
-    "imagen": "assets/estampas/espadas.svg#c5",
-    "descripcion": "Dos voces suben el tono y la melodía empieza a perderse. Ganar el último verso puede dejar una conversación sin nadie que la escuche.",
-    "hilo": "el costo de querer tener la última palabra",
-    "gesto": "preguntarte qué vale la pena cuidar en esa discusión"
+    "nota": "Aprendiendo la humildad al ganar a un alto costo.",
+    "imagen": "assets/espadas/05-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 6,
     "nombre": "6 de Espadas",
-    "motivo": "La otra orilla",
-    "imagen": "assets/estampas/espadas.svg#c6",
-    "descripcion": "Un tango llega desde el muelle mientras la lancha se aleja. Cambiar de orilla no borra lo vivido, pero deja oírlo desde otra distancia.",
-    "hilo": "la transición hacia otra manera de mirar",
-    "gesto": "elegir qué recuerdo querés llevar al próximo tramo"
+    "nota": "Viaje a la recuperación. Seis bailarines.",
+    "imagen": "assets/espadas/06-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 7,
     "nombre": "7 de Espadas",
-    "motivo": "El amague",
-    "imagen": "assets/estampas/espadas.svg#c7",
-    "descripcion": "Un amague en la pista mueve el peso sin terminar el paso. La astucia sirve cuando permite elegir a tiempo qué mostrar y qué resguardar.",
-    "hilo": "la relación entre estrategia y franqueza",
-    "gesto": "revisar qué conviene aclarar para evitar un malentendido"
+    "nota": "La discreción con máscaras tangueras.",
+    "imagen": "assets/espadas/07-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 8,
     "nombre": "8 de Espadas",
-    "motivo": "La ronda",
-    "imagen": "assets/estampas/espadas.svg#c8",
-    "descripcion": "La ronda parece cerrada hasta que alguien corre un pie. Mirar el espacio entre los cuerpos puede revelar un margen que antes pasaba inadvertido.",
-    "hilo": "el margen de movimiento que cuesta ver",
-    "gesto": "buscar una alternativa pequeña y pedir otra mirada"
+    "nota": "Espejos espejados del tango.",
+    "imagen": "assets/espadas/08-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 9,
     "nombre": "9 de Espadas",
-    "motivo": "El desvelo",
-    "imagen": "assets/estampas/espadas.svg#c9",
-    "descripcion": "Una melodía vuelve en la pieza a oscuras y parece más grande con cada vuelta. Llevarla al papel puede cambiar su volumen.",
-    "hilo": "el eco de una preocupación que se repite",
-    "gesto": "anotar qué te inquieta y con quién podrías conversarlo"
+    "nota": "Zapatos reflexivos que incitan a tomar acción.",
+    "imagen": "assets/espadas/09-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 10,
     "nombre": "10 de Espadas",
-    "motivo": "El último acorde",
-    "imagen": "assets/estampas/espadas.svg#c10",
-    "descripcion": "El último acorde deja un silencio entero en la sala. La pieza terminó y el cuerpo necesita un momento antes de soltar el abrazo.",
-    "hilo": "el cierre de algo que venía desgastando",
-    "gesto": "reconocer un final y darte tiempo para descansar"
+    "nota": "El final finalmente está finalizando.",
+    "imagen": "assets/espadas/10-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 11,
     "nombre": "Sota de Espadas",
-    "motivo": "El oído atento",
-    "imagen": "assets/estampas/espadas.svg#c11",
-    "descripcion": "Al costado de la pista, quien aprende escucha el bajo antes de dar un paso. Una buena pregunta puede abrir más que una respuesta rápida.",
-    "hilo": "la curiosidad que afina la escucha",
-    "gesto": "pedir un ejemplo antes de dar algo por entendido"
+    "nota": "El director de orquesta, portador de la verdad.",
+    "imagen": "assets/espadas/11-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 12,
     "nombre": "Caballo de Espadas",
-    "motivo": "La corrida",
-    "imagen": "assets/estampas/espadas.svg#c12",
-    "descripcion": "En una corrida, los pies avanzan ligeros y el abrazo sostiene la dirección. Una idea gana fuerza cuando encuentra el momento de decirse.",
-    "hilo": "la velocidad con que una idea pide salir",
-    "gesto": "releer lo que querés comunicar antes de enviarlo"
+    "nota": "Maestro tanguero.",
+    "imagen": "assets/espadas/12-de-espadas.webp"
   },
   {
     "palo": "espadas",
     "numero": 13,
     "nombre": "Reina de Espadas",
-    "motivo": "El fraseo",
-    "imagen": "assets/estampas/espadas.svg#c13",
-    "descripcion": "La cantora elige cuánto aire dejar entre dos palabras. Su franqueza llega más lejos porque conoce el valor de una pausa.",
-    "hilo": "la precisión de decir algo difícil con cuidado",
-    "gesto": "buscar una manera directa y amable de nombrar tu límite"
+    "ilustracionPendiente": true
   },
   {
     "palo": "espadas",
     "numero": 14,
     "nombre": "Rey de Espadas",
-    "motivo": "La partitura",
-    "imagen": "assets/estampas/espadas.svg#c14",
-    "descripcion": "La batuta marca una entrada y después deja respirar al conjunto. Pensar con rigor también exige oír a quienes ejecutan la pieza.",
-    "hilo": "el criterio con que ordenás una decisión",
-    "gesto": "distinguir los hechos de las suposiciones y escuchar otra lectura"
+    "ilustracionPendiente": true
   },
   {
     "palo": "oros",
     "numero": 1,
     "nombre": "As de Oros",
-    "motivo": "La primera semilla",
-    "imagen": "assets/estampas/oros.svg#c1",
-    "descripcion": "Una semilla de maíz cabe en la palma. Su valor empieza en lo concreto, con una mano que la cuide y un lugar donde plantar.",
-    "hilo": "la posibilidad material de un comienzo",
-    "gesto": "identificar un recurso que ya tengas a mano"
+    "nota": "Una moneda con la cara de Carlos Gardel en homenaje al uno de oro tradicional.",
+    "imagen": "assets/oros/01-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 2,
     "nombre": "2 de Oros",
-    "motivo": "Las dos manos",
-    "imagen": "assets/estampas/oros.svg#c2",
-    "descripcion": "En el telar, una mano sostiene la tensión mientras la otra pasa la trama. El equilibrio se corrige con movimientos pequeños.",
-    "hilo": "el reparto de tu tiempo entre dos tareas",
-    "gesto": "ajustar una sola cosa en tu ritmo de hoy"
+    "nota": "Espoleadoras de Martín Fierro que representan las responsabilidades.",
+    "imagen": "assets/oros/02-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 3,
     "nombre": "3 de Oros",
-    "motivo": "El taller",
-    "imagen": "assets/estampas/oros.svg#c3",
-    "descripcion": "Tres manos se encuentran sobre una pieza de platería. Una dibuja, otra sostiene y otra pule hasta que el trabajo de cada una se hace visible.",
-    "hilo": "el valor de los oficios que se complementan",
-    "gesto": "pedirle su mirada a alguien que sepa algo distinto"
+    "nota": "Trabajo en equipo con tres premios Nobel.",
+    "imagen": "assets/oros/03-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 4,
     "nombre": "4 de Oros",
-    "motivo": "La caja de lata",
-    "imagen": "assets/estampas/oros.svg#c4",
-    "descripcion": "Una caja guarda botones, monedas y llaves viejas. Cuidar lo que tenés también invita a reconocer qué merece volver a circular.",
-    "hilo": "la diferencia entre resguardo y apego",
-    "gesto": "elegir qué querés conservar y qué estarías dispuesto a compartir"
+    "nota": "Control y protección. Monedas argentinas de 50 y 25 centavos.",
+    "imagen": "assets/oros/04-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 5,
     "nombre": "5 de Oros",
-    "motivo": "El umbral",
-    "imagen": "assets/estampas/oros.svg#c5",
-    "descripcion": "La luz de un almacén cae sobre la vereda en invierno. A veces el recurso más próximo es la persona a la que todavía no le contaste lo que necesitás.",
-    "hilo": "la dificultad de pedir apoyo",
-    "gesto": "nombrar una necesidad concreta ante alguien de confianza"
+    "nota": "Resiliencia y esperanza. Granaderos en honor a Facundo Cabral.",
+    "imagen": "assets/oros/05-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 6,
     "nombre": "6 de Oros",
-    "motivo": "El mate compartido",
-    "imagen": "assets/estampas/oros.svg#c6",
-    "descripcion": "El mate pasa de mano en mano y vuelve a quien ceba. Dar y recibir sostienen la ronda cuando cada uno puede decir cuánto tiene para ofrecer.",
-    "hilo": "la reciprocidad en lo que se da y se recibe",
-    "gesto": "preguntar qué ayuda sería bienvenida antes de ofrecerla"
+    "nota": "Puertas abriéndose. Diseños históricos argentinos.",
+    "imagen": "assets/oros/06-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 7,
     "nombre": "7 de Oros",
-    "motivo": "La huerta",
-    "imagen": "assets/estampas/oros.svg#c7",
-    "descripcion": "Una huertera se detiene ante los primeros tomates verdes. Hay días en que trabajar es mirar cómo viene creciendo lo que ya hiciste.",
-    "hilo": "la espera entre el esfuerzo y su fruto",
-    "gesto": "observar un indicio pequeño antes de cambiar de rumbo"
+    "nota": "Los relojes de la paciencia y la evaluación de logros.",
+    "imagen": "assets/oros/07-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 8,
     "nombre": "8 de Oros",
-    "motivo": "La puntada",
-    "imagen": "assets/estampas/oros.svg#c8",
-    "descripcion": "Puntada tras puntada, una guarda toma forma en el cuero. La destreza se vuelve visible en los detalles que al principio nadie mira.",
-    "hilo": "el aprendizaje que nace de la práctica",
-    "gesto": "dedicarle un rato breve y atento a un solo detalle"
+    "nota": "Trabajo diligente de las criptomonedas.",
+    "imagen": "assets/oros/08-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 9,
     "nombre": "9 de Oros",
-    "motivo": "El patio propio",
-    "imagen": "assets/estampas/oros.svg#c9",
-    "descripcion": "En un patio recogido, una higuera al fin da sombra sobre la mesa. Se puede disfrutar de lo construido sin tener que justificar el descanso.",
-    "hilo": "la autonomía que fuiste construyendo",
-    "gesto": "reconocer algo que hoy podés elegir por vos"
+    "nota": "¡Las llaves de la abundancia!",
+    "imagen": "assets/oros/09-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 10,
     "nombre": "10 de Oros",
-    "motivo": "La mesa larga",
-    "imagen": "assets/estampas/oros.svg#c10",
-    "descripcion": "En la mesa familiar conviven una fuente heredada y platos recién comprados. La riqueza de una casa también está en las historias que pueden seguir contándose.",
-    "hilo": "el legado que compartís con otras generaciones",
-    "gesto": "preguntar por la historia de un objeto querido"
+    "nota": "La herencia que nos deja el sable.",
+    "imagen": "assets/oros/10-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 11,
     "nombre": "Sota de Oros",
-    "motivo": "La arcilla",
-    "imagen": "assets/estampas/oros.svg#c11",
-    "descripcion": "Quien se acerca al torno aprende primero el peso de la arcilla mojada. Una oportunidad se vuelve real cuando podés tocar sus límites.",
-    "hilo": "la disposición a aprender desde lo concreto",
-    "gesto": "probar con los materiales disponibles antes de hacer planes grandes"
+    "nota": "El joyero de la responsabilidad.",
+    "imagen": "assets/oros/11-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 12,
     "nombre": "Caballo de Oros",
-    "motivo": "El carro del reparto",
-    "imagen": "assets/estampas/oros.svg#c12",
-    "descripcion": "El carro del reparto vuelve por la misma calle a la misma hora. La confianza se arma con gestos pequeños que alguien puede esperar de vos.",
-    "hilo": "la constancia en un compromiso sencillo",
-    "gesto": "elegir una promesa pequeña que puedas sostener"
+    "nota": "Rey del truco.",
+    "imagen": "assets/oros/12-de-oros.webp"
   },
   {
     "palo": "oros",
     "numero": 13,
     "nombre": "Reina de Oros",
-    "motivo": "La despensa",
-    "imagen": "assets/estampas/oros.svg#c13",
-    "descripcion": "En la despensa se guardan frascos para el invierno y queda espacio para un vecino que llegue sin aviso. Administrar también es una forma de cuidar.",
-    "hilo": "el cuidado de los recursos cotidianos",
-    "gesto": "ordenar lo que tenés pensando en una necesidad cercana"
+    "ilustracionPendiente": true
   },
   {
     "palo": "oros",
     "numero": 14,
     "nombre": "Rey de Oros",
-    "motivo": "El banco de trabajo",
-    "imagen": "assets/estampas/oros.svg#c14",
-    "descripcion": "Sobre el banco del maestro quedan herramientas gastadas y un lugar libre para un aprendiz. La experiencia vale más cuando hace posible otro oficio.",
-    "hilo": "la responsabilidad de poner lo logrado al servicio de otros",
-    "gesto": "compartir una herramienta o un saber con quien recién empieza"
+    "ilustracionPendiente": true
   }
 ]

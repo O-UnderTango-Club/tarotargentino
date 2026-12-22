@@ -12,7 +12,7 @@
   <title>Tarot Argentino — Consulta al compás y tirada de tres cartas</title>
   <link rel="stylesheet" href="/tarot/style.css?v=20260811-1" />
   <link rel="stylesheet" href="/tarot/ritual-v1.css?v=20260818-1" />
-  <link rel="stylesheet" href="/tarot/lecturas.css?v=compas-1" />
+  <link rel="stylesheet" href="/tarot/lecturas.css?v=compas-2" />
   <link rel="icon" href="/tarot/assets/rosa.svg" type="image/svg+xml" />
 <meta name="google-site-verification" content="Pnu3fa81iQKvdGCUg2cUs7pUrpuvkLNnvxmAHyNIRqA" />
 </head>
@@ -93,6 +93,29 @@
         <a class="secondary-button" href="https://wa.me/543757618270" target="_blank" rel="noopener noreferrer">Conversar por WhatsApp <span aria-hidden="true">→</span></a>
       </section>
 
+      <section id="comentarios" class="comentarios" aria-labelledby="tituloComentarios" hidden>
+        <h2 id="tituloComentarios">Después de la lectura</h2>
+        <div class="cuaderno">
+          <form id="formComentario" aria-describedby="avisoPublicacion">
+            <p id="avisoPublicacion">Si querés dejar unas palabras, firmá con tu nombre o un alias. Tu firma y tu comentario serán públicos después de una revisión. Tu pregunta queda en la lectura.</p>
+            <label for="firmaComentario">Nombre o alias</label>
+            <input id="firmaComentario" name="nombre" type="text" maxlength="48" autocomplete="off" required>
+            <label for="textoComentario">Tu comentario</label>
+            <textarea id="textoComentario" name="comentario" rows="4" minlength="3" maxlength="600" aria-describedby="limiteComentario" required></textarea>
+            <small id="limiteComentario">Hasta 600 caracteres. Evitá incluir datos de contacto.</small>
+            <div aria-hidden="true" class="campo-reserva"><label>Sitio web<input id="webComentario" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <button id="enviarComentario" type="submit" class="secondary-button">Enviar para revisión</button>
+            <p id="estadoEnvio" class="estado-comentario" role="status"></p>
+          </form>
+          <div class="firmas" aria-labelledby="tituloFirmas">
+            <h3 id="tituloFirmas">Voces de la baraja</h3>
+            <ul id="listaComentarios"></ul>
+            <p id="estadoComentarios" class="estado-comentario" role="status"></p>
+            <button id="masComentarios" type="button" class="text-button" hidden>Leer más comentarios</button>
+          </div>
+        </div>
+      </section>
+
       <section id="apoyo" class="support-card" hidden>
         <div>
           <p class="eyebrow">Si la lectura te acompañó</p>
@@ -142,8 +165,9 @@
     </footer>
   </div>
 
-  <script src="/tarot/compas.js?v=compas-1" defer></script>
-  <script src="/tarot/script.js?v=compas-1" defer></script>
+  <script src="/tarot/compas.js?v=compas-2" defer></script>
+  <script src="/tarot/comentarios-lectura.js?v=compas-2" defer></script>
+  <script src="/tarot/script.js?v=compas-2" defer></script>
 
 <section id="taChoice" hidden aria-label="Estadísticas de uso" style="position:fixed;inset:auto 12px 12px;z-index:1000;max-width:570px;margin:auto;background:#181624;color:#fff6e3;padding:14px 18px;border:1px solid #bc9b62;border-radius:16px;font:14px/1.4 system-ui;box-shadow:0 5px 30px #0005">
 ¿Nos ayudás a mejorar la baraja? Con tu permiso usamos cookies de Google Analytics e identificadores aleatorios en Supabase para medir origen, ubicación aproximada, tiempo y acciones. No guardamos tu pregunta. Podés cambiar tu elección al pie. <div style="margin-top:9px;display:flex;gap:12px"><button type="button" id="taYes">Aceptar</button><button type="button" id="taNo">Rechazar</button></div></section>

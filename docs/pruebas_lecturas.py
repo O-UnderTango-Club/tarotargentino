@@ -4,7 +4,8 @@ Desde la raíz: python docs/pruebas_lecturas.py
 CHROMIUM_EXECUTABLE permite elegir un Chromium local. CAPTURAS_TAROT indica una
 carpeta opcional de salida. La red se intercepta, incluidos WhatsApp y las métricas.
 """
-import hashlib
+import subprocess
+from urllib import request as http
 import json
 import mimetypes
 import os
@@ -28,7 +29,7 @@ def foto(pagina, nombre):
         pagina.screenshot(path=str(Path(CAPTURAS) / (nombre + ".png")), animations="disabled")
 
 
-def preparar(navegador, ancho, reducido=False, fallar=False):
+def preparar(navegador, ancho, reducido=False, fallar=False, comunidad=None):
     ctx = navegador.new_context(viewport={"width": ancho, "height": 850},
                                 reduced_motion="reduce" if reducido else "no-preference")
     envios, peticiones, errores = [], [], []
@@ -38,6 +39,18 @@ def preparar(navegador, ancho, reducido=False, fallar=False):
         req = ruta.request
         url = urlsplit(req.url)
         peticiones.append(req.url + " " + (req.post_data or ""))
+        if url.hostname == "titmbxbymfajgmidfabn.supabase.co" and url.path.rsplit("/",1)[-1] in {"tarot_comentarios_publicados","tarot_dejar_comentario"}:
+            funcion = url.path.rsplit("/",1)[-1]
+            if comunidad:
+                destino = comunidad + funcion + ("?" + url.query if url.query else "")
+                cuerpo = req.post_data.encode() if req.post_data else None
+                llamada = http.Request(destino, data=cuerpo, method=req.method, headers={"Content-Type":"application/json"})
+                with http.urlopen(llamada,timeout=8) as local:
+                    ruta.fulfill(status=200,content_type="application/json",body=local.read())
+            else:
+                assert req.method=="GET" and funcion=="tarot_comentarios_publicados"
+                ruta.fulfill(status=200,content_type="application/json",body="[]")
+            return
         if url.hostname != HOST:
             envios.append((url, req.post_data))
             ruta.fulfill(status=200, content_type="application/javascript" if url.path.endswith("/js") else "application/json",
@@ -49,7 +62,7 @@ def preparar(navegador, ancho, reducido=False, fallar=False):
             ruta.fulfill(status=503, body="Prueba de reintento")
             return
         if nombre not in {"index.html", "script.js", "compas.js", "cartas.json", "lecturas.css",
-                          "ritual-v1.css", "style.css"} and not nombre.startswith("assets/"):
+                          "ritual-v1.css", "style.css", "comentarios-lectura.js"} and not nombre.startswith("assets/"):
             raise AssertionError("Recurso inesperado " + nombre)
         archivo = RAIZ / nombre
         assert archivo.is_file(), nombre
@@ -95,7 +108,8 @@ def recorrido(navegador, ancho, reducido=False):
     expect(p.locator("#ritualTitle")).to_be_focused()
     p.locator("#pregunta").fill(PRIVADA)
     # Fijamos únicamente los dos sorteos de este caso. Primero un menor, luego un mayor.
-    im, ia = 27, 17
+    im = next(i for i,c in enumerate(MENORES) if c["palo"]=="bastos" and c["numero"]==8)
+    ia = 0
     p.evaluate("([m,a])=>{const valores=[m,a];const rnd=Math.random;Math.random=()=>valores.length?valores.shift():rnd();}",
                [(im + .3) / 56, (ia + .3) / 22])
     p.locator("#pregunta").press("Enter")
@@ -106,13 +120,20 @@ def recorrido(navegador, ancho, reducido=False):
     expect(cartas).to_have_count(2)
     for i, carta in enumerate([MENORES[im], MAYORES[ia]]):
         expect(cartas.nth(i).locator("h3")).to_have_text(carta["nombre"])
-        expect(cartas.nth(i).locator(".interpretacion")).to_contain_text(carta["hilo" if i == 0 else "gesto"])
-        cartas.nth(i).locator("summary").click()
-        expect(cartas.nth(i).locator("details")).to_contain_text(carta.get("texto") or carta["descripcion"])
+        expect(cartas.nth(i).locator(".interpretacion")).to_contain_text(carta["nota" if i == 0 else "gesto"])
+        if i==1:
+            cartas.nth(i).locator("summary").click()
+            expect(cartas.nth(i).locator("details")).to_contain_text(carta["texto"])
+            cartas.nth(i).locator("summary").click()
+        expect(cartas.nth(i).locator("img")).to_have_attribute("src","/tarot/" + carta["imagen"])
         assert p.locator(".grabado img").nth(i).evaluate("async i => {await i.decode();return i.naturalWidth>0}")
+    if ancho==1365 and CAPTURAS:
+        p.locator("#cartasResultado").screenshot(path=str(Path(CAPTURAS)/"resultado-maracuya.png"))
     c = MENORES[im]
     assert verificar_marcas(p) == [MAYORES[ia]["numero"], c.get("rango", c["numero"]) - 1,
                                     ["bastos", "copas", "espadas", "oros"].index(c["palo"])]
+    expect(p.locator("#comentarios")).to_be_visible()
+    expect(p.locator("#avisoPublicacion")).to_contain_text("serán públicos después de una revisión")
     expect(p.locator("#preguntaLectura")).to_have_text("Tu pregunta · " + PRIVADA)
     expect(p.locator("#preguntaLectura b")).to_have_count(0)
     sin_desborde(p)
@@ -132,6 +153,7 @@ def recorrido(navegador, ancho, reducido=False):
     expect(p.locator("#resultado")).to_be_hidden()
     expect(p.locator("#apoyo")).to_be_hidden()
     p.get_by_role("link",name="Pasado, presente y futuro",exact=False).click()
+    p.evaluate("()=>{Math.random=()=>0}")
     p.locator("#botonTirada").click()
     expect(p.locator("#ritualDeck button")).to_have_count(7)
     for pos in ["Pasado", "Presente", "Futuro"]:
@@ -141,6 +163,8 @@ def recorrido(navegador, ancho, reducido=False):
     expect(cartas).to_have_count(3)
     assert cartas.locator(".lugar").all_text_contents() == ["Pasado","Presente","Futuro"]
     assert len(set(cartas.locator("h3").all_text_contents())) == 3
+    expect(p.locator("#comentarios")).to_be_visible()
+    expect(p.locator("#apoyo")).to_be_visible()
     for i,marca in enumerate(["En tu historia", "Hoy podés", "Una posibilidad"]):
         expect(cartas.nth(i).locator(".interpretacion")).to_contain_text(marca)
         assert cartas.nth(i).locator("img").evaluate("async i=>{await i.decode();return i.naturalWidth>0}")
@@ -174,16 +198,17 @@ def casos_instrumento(navegador):
       return n;
     }""")
     assert cantidad == 1232 and not errores
-    # El navegador debe renderizar 41 estampas distintas, incluidos los fragmentos del mismo SVG.
-    estampas = [c for c in CARTAS if c.get("motivo")]
+    laminas = [c["imagen"] for c in CARTAS if c.get("imagen")]
+    assert len(laminas)==len(set(laminas))==69
+    assert len([c for c in MENORES if c.get("imagen")])==47
+    assert all(ruta.endswith((".webp",".jpg")) and ruta.startswith("assets/") for ruta in laminas)
     p.set_content('<img id="prueba" width="180" height="250" alt="">')
-    resultados = set()
-    for c in estampas:
-        p.locator("#prueba").evaluate("async (img,url)=>{img.src=url;await img.decode()}", URL + "tarot/" + c["imagen"])
-        resultados.add(hashlib.sha256(p.locator("#prueba").screenshot()).hexdigest())
-    assert len(resultados) == len(estampas) == 41
+    for ruta in laminas:
+        assert p.locator("#prueba").evaluate("async (img,url)=>{img.src=url;await img.decode();return img.naturalWidth>0}", URL+"tarot/"+ruta)
+    pendientes={(c["palo"],c["numero"]) for c in MENORES if c.get("ilustracionPendiente")}
+    assert pendientes == {("bastos",5)} | {(p,n) for p in ("bastos","copas","espadas","oros") for n in (13,14)}
     ctx.close()
-    print("OK 1.232 pares bajo el índice y 41 estampas visualmente distintas")
+    print("OK 1.232 pares bajo el índice, 69 láminas originales y 9 menores con ilustración pendiente")
 
 
 def consentimiento_y_cancelacion(navegador):
@@ -221,6 +246,78 @@ def consentimiento_y_cancelacion(navegador):
     print("OK reintento, cancelar durante el giro, eventos con permiso y revocación")
 
 
+
+def casos_pendientes(navegador):
+    ctx, p, _, peticiones, errores = preparar(navegador, 390, reducido=True)
+    p.goto(URL + "#compas")
+    p.locator("#taNo").click()
+    for rango in (5,13):
+        c = next(c for c in MENORES if c["palo"]=="bastos" and c["numero"]==rango)
+        im = MENORES.index(c)
+        p.evaluate("v=>{const numeros=[v,0],original=Math.random;Math.random=()=>numeros.length?numeros.shift():original()}", (im+.1)/56)
+        p.locator("#botonTirada").click()
+        expect(p.locator("#resultado")).to_be_visible()
+        carta = p.locator(".lamina-lectura").first
+        expect(carta.locator("h3")).to_have_text(c["nombre"])
+        expect(carta.locator("img")).to_have_count(0)
+        expect(carta).to_contain_text("Ilustración original pendiente")
+        expect(carta.locator(".interpretacion")).to_contain_text("Cactus andinos" if rango==5 else "texto de esta carta todavía")
+        assert verificar_marcas(p)==[0,rango-1,0]
+        p.locator("#resetButton").click()
+        expect(p.locator("#inicio")).to_be_visible()
+        p.get_by_role("link",name="Consulta al compás",exact=False).click()
+    assert not errores and not any("undefined" in url or "estampas/" in url for url in peticiones)
+    ctx.close()
+    print("OK imágenes pendientes, nota auténtica del 5 de Bastos y alineación")
+
+
+def comunidad_aislada(navegador):
+    proceso = subprocess.Popen(["node", str(RAIZ / "docs/pruebas_comentarios.mjs"), "--servir"],
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+    try:
+        puerto = int(proceso.stdout.readline().strip())
+        servicio = f"http://127.0.0.1:{puerto}/"
+        observadores = []
+        for i in range(2):
+            ctx,p,_,peticiones,errores = preparar(navegador,390 if i==0 else 1365,reducido=True,comunidad=servicio)
+            p.goto(URL + "#compas")
+            p.locator("#taNo").click()
+            p.get_by_label("Tu pregunta",exact=False).fill(PRIVADA)
+            p.locator("#botonTirada").click()
+            expect(p.locator("#estadoComentarios")).to_have_text("Todavía no hay comentarios publicados.")
+            observadores.append((ctx,p,peticiones,errores))
+        emisor,lector = observadores[0][1], observadores[1][1]
+        alias,comentario = "Girasol", "Las hojas <azul> & oro me acompañaron."
+        emisor.get_by_label("Nombre o alias").fill(alias)
+        emisor.get_by_label("Tu comentario",exact=True).fill(comentario)
+        emisor.get_by_role("button",name="Enviar para revisión").focus()
+        emisor.keyboard.press("Enter")
+        expect(emisor.locator("#estadoEnvio")).to_contain_text("para revisión")
+        assert emisor.locator("#listaComentarios li").count()==0
+        def reabrir(p):
+            p.reload()
+            p.locator("#botonTirada").click()
+            expect(p.locator("#comentarios")).to_be_visible()
+        reabrir(lector)
+        expect(lector.locator("#estadoComentarios")).to_have_text("Todavía no hay comentarios publicados.")
+        proceso.stdin.write("aprobar\n"); proceso.stdin.flush()
+        assert proceso.stdout.readline().strip()=="aprobado"
+        reabrir(lector)
+        expect(lector.locator("#listaComentarios li p")).to_have_text(comentario)
+        expect(lector.locator("#listaComentarios li strong")).to_have_text(alias)
+        expect(lector.locator("#listaComentarios azul")).to_have_count(0)
+        for ctx,p,peticiones,errores in observadores:
+            assert not errores,errores
+            assert all("privada" not in v.lower() for v in peticiones)
+            assert p.locator("#comentarios").evaluate("c => !!(c.compareDocumentPosition(document.getElementById('apoyo')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+            ctx.close()
+        print("OK comentario desde la lectura, revisión y visibilidad en un segundo navegador aislado")
+    finally:
+        proceso.stdin.close()
+        if proceso.wait(timeout=15) != 0:
+            raise RuntimeError("El servidor de prueba no cerró correctamente")
+
+
 if __name__ == "__main__":
     assert len(MENORES) == 56 and len(MAYORES) == 22
     with sync_playwright() as playwright:
@@ -229,4 +326,7 @@ if __name__ == "__main__":
             recorrido(navegador, ancho, reducido=ancho in (320,768))
         casos_instrumento(navegador)
         consentimiento_y_cancelacion(navegador)
+        casos_pendientes(navegador)
+        if os.getenv("TAROT_PGLITE"):
+            comunidad_aislada(navegador)
         navegador.close()
