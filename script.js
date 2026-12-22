@@ -312,6 +312,7 @@ async function compartir() {
 
 window.addEventListener('hashchange', () => abrirRuta());
 document.addEventListener('DOMContentLoaded', () => {
+  if (!['tarotargentino.ar', 'www.tarotargentino.ar'].includes(location.hostname)) $('#taPrefs').hidden = true;
   $('#botonTirada').addEventListener('click', prepararRitual);
   $('#pregunta').addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); prepararRitual(); }
