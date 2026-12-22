@@ -4,7 +4,7 @@ const Compas = (() => {
   const palos = ['bastos', 'copas', 'espadas', 'oros'];
   const numeros = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X',
     'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
-  const rangos = ['As', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Sota', 'Caballo', 'Reina', 'Rey'];
+  const rangos = ['As', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'Reina', 'Rey'];
   const rango = carta => carta.rango ?? carta.numero;
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   const ns = 'http://www.w3.org/2000/svg';
@@ -45,8 +45,7 @@ const Compas = (() => {
       if (id === 'palo') {
         svg('use', { href: '#sello-' + palos[i], transform: 'translate(0 ' + -radio + ')' }, marca);
       } else {
-        const signosCorte = ['Sota', 'Cab.', 'Reina', 'Rey'];
-        const texto = id === 'mayor' ? numeros[i] : (i < 10 ? rangos[i] : signosCorte[i - 10]);
+        const texto = id === 'mayor' ? numeros[i] : rangos[i];
         svg('text', { x: 0, y: -radio, dy: '.34em', 'text-anchor': 'middle' }, marca, texto);
         svg('circle', { cx: 0, cy: -radio + 15, r: id === 'mayor' ? 1.7 : 1.25 }, marca);
       }

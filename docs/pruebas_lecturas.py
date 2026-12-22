@@ -266,7 +266,11 @@ def casos_de_edicion(navegador):
         expect(carta.locator("img")).to_have_attribute("src","/tarot/"+c["imagen"])
         assert carta.locator("img").evaluate("async i => {await i.decode(); return i.naturalWidth>0}")
         assert verificar_marcas(p) == [0,c["numero"]-1,["bastos","copas","espadas","oros"].index(c["palo"])]
+        expect(carta.locator(".tipo-carta")).to_contain_text("Rango " + str(c["numero"]))
         if c is oros12:
+            expect(carta.locator("h3")).to_have_text("12 de Oros · Rey del Truco")
+            expect(p.locator("#marcasCompas")).to_contain_text("12 de oros")
+            expect(p.locator(".aro-rango .senalada text")).to_have_text("12")
             expect(carta.locator(".edicion-carta")).to_have_count(0)
             expect(carta.locator(".interpretacion")).to_contain_text("Rey del truco.")
             assert c["imagen"] == "assets/oros/12-de-oros.webp"

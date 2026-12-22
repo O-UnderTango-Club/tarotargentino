@@ -59,7 +59,7 @@ function clasificar(cartas) {
 async function cargarCartas() {
   if (baraja) return baraja;
   if (!carga) {
-    carga = fetch(BASE_PATH + 'cartas.json?v=compas-3').then(async respuesta => {
+    carga = fetch(BASE_PATH + 'cartas.json?v=compas-4').then(async respuesta => {
       if (!respuesta.ok) throw new Error('No se pudo abrir la baraja.');
       const cartas = await respuesta.json();
       baraja = clasificar(cartas);
@@ -187,7 +187,9 @@ function mostrarCarta(carta, indice) {
   img.src = rutaProyecto(carta.imagen);
   figura.append(img);
   const copia = elemento('div', 'texto-carta');
-  const tipo = carta.palo ? 'Arcano menor · ' + carta.palo : 'Arcano mayor · ' + Compas.numeros[carta.numero];
+  const tipo = carta.palo
+    ? 'Arcano menor · ' + carta.palo + ' · Rango ' + Compas.rango(carta)
+    : 'Arcano mayor · ' + Compas.numeros[carta.numero];
   copia.append(elemento('p', 'lugar', titulo), elemento('h3', '', carta.nombre),
     elemento('p','tipo-carta', tipo), elemento('p','interpretacion', textoPosicion(carta, indice)));
   if (carta.edicion === 'expansion') {
