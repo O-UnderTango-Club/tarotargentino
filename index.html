@@ -4,88 +4,102 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0d1b2a" />
-  <meta name="description" content="Tarot Argentino: una baraja viva inspirada en símbolos, paisajes y cultura argentina. Hacé una pregunta y recibí una carta gratis." />
+  <meta name="description" content="Tarot Argentino: una baraja viva inspirada en símbolos, paisajes y cultura argentina. Consulta al compás para una pregunta puntual o tirada gratuita de pasado, presente y futuro." />
   <meta property="og:title" content="Tarot Argentino" />
-  <meta property="og:description" content="Una pregunta. Una carta. Un símbolo argentino." />
+  <meta property="og:description" content="Consulta al compás o lectura de pasado, presente y futuro con la baraja argentina." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
-  <title>Tarot Argentino — Una carta para tu pregunta</title>
+  <title>Tarot Argentino — Consulta al compás y tirada de tres cartas</title>
   <link rel="stylesheet" href="/tarot/style.css?v=20260811-1" />
   <link rel="stylesheet" href="/tarot/ritual-v1.css?v=20260818-1" />
-  <link rel="icon" href="/tarot/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="/tarot/lecturas.css?v=compas-1" />
+  <link rel="icon" href="/tarot/assets/rosa.svg" type="image/svg+xml" />
+<meta name="google-site-verification" content="Pnu3fa81iQKvdGCUg2cUs7pUrpuvkLNnvxmAHyNIRqA" />
 </head>
 <body>
   <div class="page-shell">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="Tarot Argentino, inicio">
+      <a class="brand" href="#inicio" aria-label="Tarot Argentino, inicio">
         <span class="brand-mark" aria-hidden="true">✦</span>
         <span>Tarot Argentino</span>
       </a>
-      <span class="header-note">Baraja viva · Argentina</span>
+      <a class="contacto-nav" href="#consulta-humana">Consulta humana</a>
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="titulo-principal">
+      <section id="inicio" class="hero" aria-labelledby="titulo-principal">
         <div class="hero-copy">
-          <p class="eyebrow">Una pregunta · una carta · un símbolo argentino</p>
-          <h1 id="titulo-principal">Preguntale al<br><em>Tarot Argentino</em></h1>
-          <p class="intro">Una baraja construida carta por carta con paisajes, objetos, personajes, vinos, naturaleza y sensibilidad argentina.</p>
+          <p class="eyebrow">Lecturas de la baraja argentina</p>
+          <h1 id="titulo-principal" tabindex="-1">Preguntale al<br><em>Tarot Argentino</em></h1>
+          <p class="intro">Traé eso que te anda dando vueltas. Elegí cómo querés mirarlo.</p>
+          <nav class="entradas" aria-label="Elegir una lectura">
+            <a href="#compas" class="entrada"><span class="marca-entrada" aria-hidden="true">◎</span><span><strong>Consulta al compás</strong><small>Dos cartas para una pregunta puntual.</small></span><span class="flecha" aria-hidden="true">→</span></a>
+            <a href="#tres-cartas" class="entrada"><span class="marca-entrada" aria-hidden="true">Ⅲ</span><span><strong>Pasado, presente y futuro</strong><small>Tres cartas para recorrer una historia.</small></span><span class="flecha" aria-hidden="true">→</span></a>
+          </nav>
+          <p class="condiciones">Lecturas gratuitas · Sin registro</p>
+        </div>
+        <figure class="portada-ilustrada">
+          <img src="/tarot/assets/la-estrella-portada.webp" width="576" height="576" alt="Dos mujeres vierten agua en un río bajo un cielo andino estrellado." fetchpriority="high">
+          <figcaption>La Estrella <span>Tarot Argentino</span></figcaption>
+        </figure>
+      </section>
 
-          <form id="formTarot" class="question-card" novalidate>
-            <label for="pregunta">¿Qué querés mirar hoy?</label>
-            <div class="question-row">
-              <input
-                type="text"
-                id="pregunta"
-                name="pregunta"
-                maxlength="180"
-                autocomplete="off"
-                placeholder="Escribí tu pregunta… (opcional)"
-                aria-describedby="pregunta-ayuda"
-              />
-              <button id="botonTirada" class="primary-button" type="submit">Comenzar mi tirada</button>
+      <noscript><p>Para girar el compás y elegir cartas, activá JavaScript. También podés <a href="#consulta-humana">pedir una consulta humana</a>.</p></noscript>
+      <section id="ritual" class="ritual sala" hidden aria-labelledby="ritualTitle">
+        <div class="mesa">
+          <div class="preparacion">
+            <a id="ritualCancel" class="regresar" href="#inicio"><span aria-hidden="true">←</span> Elegir otra lectura</a>
+            <h1 id="ritualTitle" tabindex="-1"></h1>
+            <p id="ritualHint" class="sala-intro"></p>
+            <div id="preparar">
+              <label for="pregunta">Tu pregunta <span>(opcional)</span></label>
+              <input type="text" id="pregunta" maxlength="180" autocomplete="off" spellcheck="false" aria-describedby="pregunta-ayuda" placeholder="¿Qué querés mirar hoy?">
+              <p id="pregunta-ayuda" class="ayuda">También podés pensarla en silencio. Lo que escribas queda en esta pantalla.</p>
+              <button id="botonTirada" class="primary-button" type="button"></button>
             </div>
-            <div class="question-meta">
-              <small id="pregunta-ayuda">Podés preguntar algo concreto o simplemente dejar que aparezca una carta. Gratis y sin registro.</small>
-              <small id="deckCount" aria-live="polite"></small>
-            </div>
+            <p id="preguntaLectura" class="pregunta-lectura" hidden></p>
             <p id="formError" class="form-error" role="alert" hidden></p>
-          </form>
-        </div>
-
-        <div class="hero-symbol" aria-hidden="true">
-          <div class="sun-disc"><span>☼</span></div>
-          <p>Destino · intuición · territorio</p>
-        </div>
-      </section>
-
-      <section id="ritual" class="ritual" hidden aria-labelledby="ritualTitle">
-        <div class="ritual-copy">
-          <p class="eyebrow">Tu tirada · una carta</p>
-          <h2 id="ritualTitle">Elegí la que te llame.</h2>
-          <p id="ritualQuestion" class="ritual-question"></p>
-          <p class="ritual-hint">No hay una carta correcta. Miralas un momento, mové el dedo y elegí una.</p>
-        </div>
-        <div id="ritualDeck" class="ritual-deck" role="group" aria-label="Cartas boca abajo para elegir"></div>
-        <div class="ritual-footer">
-          <button id="ritualCancel" class="text-button" type="button">Volver a mi pregunta</button>
+          </div>
+          <div id="compas" class="instrumento" hidden>
+            <svg class="rueda" viewBox="-210 -210 420 420" role="img" aria-labelledby="nombreCompas descripcionCompas">
+              <title id="nombreCompas">Compás del Tarot Argentino</title>
+              <desc id="descripcionCompas">El índice superior reúne tres marcas. Desde afuera hacia adentro se leen el arcano mayor, el rango del menor y su palo.</desc>
+            </svg>
+            <p id="marcasCompas" class="marcas">Desde el borde al centro · Mayor, rango y palo</p>
+            <a id="leerCompas" class="leer-compas" href="#resultado" hidden>Leer las dos cartas <span aria-hidden="true">↓</span></a>
+          </div>
+          <div id="tres-cartas" class="tres-cartas" hidden>
+            <p id="pasoTres" class="paso-tres"></p>
+            <div id="ritualDeck" class="ritual-deck" role="group" aria-label="Cartas boca abajo para elegir"></div>
+          </div>
         </div>
       </section>
 
-      <section id="resultado" class="resultado" aria-live="polite" aria-atomic="true"></section>
-
-      <section id="accionesLectura" class="reading-actions" hidden>
-        <button id="shareButton" class="secondary-button" type="button">Compartir mi carta</button>
+      <p id="estadoLectura" class="solo-lectores" role="status"></p>
+      <section id="resultado" class="resultado" aria-labelledby="tituloResultado" hidden>
+        <h2 id="tituloResultado" tabindex="-1"></h2>
+        <div id="cartasResultado"></div>
+        <p id="cierreLectura" class="cierre"></p>
+      </section>
+      <section id="accionesLectura" class="reading-actions" aria-label="Acciones de la lectura" hidden>
+        <button id="shareButton" class="secondary-button" type="button">Compartir mis cartas</button>
         <button id="resetButton" class="text-button" type="button">Hacer otra pregunta</button>
+        <span id="estadoCompartir" role="status"></span>
+      </section>
+
+      <section id="consulta-humana" class="consulta-humana" aria-labelledby="tituloHumana">
+        <div><p class="eyebrow">Consulta con una persona</p><h2 id="tituloHumana">Podés confiar.</h2>
+          <p>Hay preguntas que necesitan una conversación. Si querés una lectura más profunda, escribinos. Podemos mirar juntos tu historia entera, con sus tiempos y lo que a vos te importa.</p></div>
+        <a class="secondary-button" href="https://wa.me/543757618270" target="_blank" rel="noopener noreferrer">Conversar por WhatsApp <span aria-hidden="true">→</span></a>
       </section>
 
       <section id="apoyo" class="support-card" hidden>
         <div>
-          <p class="eyebrow">Si la carta te acompañó</p>
+          <p class="eyebrow">Si la lectura te acompañó</p>
           <h2>Ayudá a que la baraja siga creciendo.</h2>
           <p>Tarot Argentino mantiene la consulta gratuita. Tu aporte ayuda a crear nuevas cartas, mejorar el sitio y sostener el proyecto.</p>
         </div>
-        <a id="supportLink" class="support-button" href="#" target="_blank" rel="noopener noreferrer">Apoyar por Mercado Pago</a>
+        <a id="supportLink" class="support-button" href="https://link.mercadopago.com.ar/tarotargentino" target="_blank" rel="noopener noreferrer">Apoyar por Mercado Pago</a>
       </section>
 
       <section class="manifesto" aria-label="Sobre Tarot Argentino">
@@ -124,9 +138,53 @@
     <footer class="site-footer">
       <span>Tarot Argentino · 2026</span>
       <span>Una baraja argentina en construcción permanente.</span>
+    <button type="button" id="taPrefs">Privacidad y estadísticas</button>
     </footer>
   </div>
 
-  <script src="/tarot/script.js?v=20260818-1" defer></script>
+  <script src="/tarot/compas.js?v=compas-1" defer></script>
+  <script src="/tarot/script.js?v=compas-1" defer></script>
+
+<section id="taChoice" hidden aria-label="Estadísticas de uso" style="position:fixed;inset:auto 12px 12px;z-index:1000;max-width:570px;margin:auto;background:#181624;color:#fff6e3;padding:14px 18px;border:1px solid #bc9b62;border-radius:16px;font:14px/1.4 system-ui;box-shadow:0 5px 30px #0005">
+¿Nos ayudás a mejorar la baraja? Con tu permiso usamos cookies de Google Analytics e identificadores aleatorios en Supabase para medir origen, ubicación aproximada, tiempo y acciones. No guardamos tu pregunta. Podés cambiar tu elección al pie. <div style="margin-top:9px;display:flex;gap:12px"><button type="button" id="taYes">Aceptar</button><button type="button" id="taNo">Rechazar</button></div></section>
+<style>#taChoice[hidden]{display:none!important}#taChoice button,#taPrefs{cursor:pointer;font:inherit;border-radius:20px;border:1px solid currentColor;padding:6px 14px;background:transparent;color:inherit}</style>
+<script>
+(()=>{
+ if(!['tarotargentino.ar','www.tarotargentino.ar'].includes(location.hostname))return;
+ const el=id=>document.getElementById(id),box=el('taChoice'),gaId='G-M49MPNNS6V';
+ const get=k=>{try{return localStorage.getItem(k)}catch{}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+ let started=false,active=false;
+ el('taPrefs').onclick=()=>box.hidden=false;
+ el('taYes').onclick=()=>{set('taConsent','yes');box.hidden=true;start()};
+ el('taNo').onclick=()=>{set('taConsent','no');box.hidden=true;active=false;window['ga-disable-'+gaId]=true;
+ try{localStorage.removeItem('taBrowser')}catch{}
+ for(const key of ['_ga','_ga_M49MPNNS6V'])for(const dom of ['',';domain=tarotargentino.ar'])document.cookie=key+'=; Max-Age=0; path=/'+dom;
+ if(started)location.reload()};
+ if(get('taConsent')==='yes')start();else if(get('taConsent')!=='no')box.hidden=false;
+ function start(){
+ if(started)return;started=active=true;window['ga-disable-'+gaId]=false;
+ const uuid=()=>crypto.randomUUID(),v=uuid(),n=get('taBrowser')||uuid();set('taBrowser',n);
+ let host='';try{host=new URL(document.referrer).hostname.replace(/^www[.]/,'')}catch{}
+ const src=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase();
+ const f=['facebook','instagram','threads','whatsapp','google','youtube','tiktok','undertango','360','newsletter','chatgpt'].includes(src)?src:(/^[a-z0-9.-]{1,80}$/.test(host)?host:'directo');
+ window.dataLayer=window.dataLayer||[];function tag(){dataLayer.push(arguments)}
+ tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ tag('js',new Date());tag('config',gaId,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+'/',page_referrer:host?'https://'+host+'/':'',cookie_expires:7776000});
+ const ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id='+gaId;document.head.append(ga);
+ let ms=0,now=performance.now(),visible=!document.hidden&&document.hasFocus(),last=-1;
+ function tick(){const t=performance.now();if(visible)ms+=Math.min(32000,t-now);now=t;visible=!document.hidden&&document.hasFocus()}
+ function send(e,c=null){if(!active)return;tick();const s=Math.min(86400,Math.floor(ms/1000));if(e==='tiempo'&&last===s)return;last=s;
+ fetch('https://titmbxbymfajgmidfabn.supabase.co/rest/v1/rpc/tarot_evento',{method:'POST',keepalive:true,referrerPolicy:'no-referrer',headers:{apikey:'sb_publishable_OpxG6iwd9fIZPbb9uiAuBg_VFtEyBlt','Content-Type':'application/json'},body:JSON.stringify({i:uuid(),v,n,e,f,s,c})}).catch(()=>{});
+ if(e!=='visita'&&e!=='tiempo')tag('event','tarot_'+e,c?{numero_carta:c}:{});
+ }
+ send('visita');
+ for(const type of ['blur','focus','pagehide','pageshow','visibilitychange'])window.addEventListener(type,()=>send('tiempo'),true);
+ setInterval(()=>send('tiempo'),30000);
+ for(const [id,e] of Object.entries({shareButton:'compartir',resetButton:'reinicio',supportLink:'apoyo',ritualCancel:'cancelar'}))el(id)?.addEventListener('click',()=>send(e));
+ for(const [id,e] of [['ritual','inicio'],['accionesLectura','carta']]){
+ const section=el(id);new MutationObserver(()=>{if(section.hidden)return;let card=null;if(e==='carta'){try{card=cartasCache.indexOf(cartaActual)+1||null}catch{}}send(e,card)}).observe(section,{attributes:true,attributeFilter:['hidden']});}
+ }
+})();
+</script>
 </body>
 </html>

@@ -5,7 +5,7 @@ Sitio y producto digital de Tarot Argentino.
 ## Sitio
 
 - Dominio histórico del proyecto: `tarotargentino.ar`
-- Código del sitio: `index.html`, `css/`, `js/`, `cartas.json` y servicios PHP asociados.
+- La portada usa `index.html`, estilos CSS, `script.js`, `compas.js` y `cartas.json`. Los servicios PHP históricos siguen en el repositorio.
 
 ## Norte estratégico
 
@@ -22,14 +22,13 @@ Embudo de producto:
 
 **Llegar → consultar → emocionarse → volver o compartir → donar.**
 
-## Estado actual
+## Lecturas de esta versión
 
-Wireflow V1 en diseño, mobile first:
+- **Consulta al compás** (`/#compas`). Los tres anillos reúnen el número del arcano mayor, el rango del menor y su palo. El menor sitúa la pregunta y el mayor ofrece un gesto para abordarla.
+- **Pasado, presente y futuro** (`/#tres-cartas`). Se eligen tres cartas distintas entre siete dorsos. Cada posición tiene su propia interpretación.
 
-1. Llegada / Inicio — definido.
-2. Elegir tirada — definido.
-3. Preparación / Ritual — siguiente paso.
-4. Revelado.
-5. Interpretación.
-6. Compartir / volver.
-7. Apoyo voluntario.
+La baraja contiene 22 arcanos mayores y 56 menores. Las ilustraciones anteriores conviven con cuatro pliegos de estampas SVG originales. Cada carta tiene un hilo simbólico y un gesto concreto. El orden de los primeros 37 registros conserva su correspondencia con las estadísticas históricas.
+
+La lectura ocurre en el navegador. Compartir incluye los nombres de las cartas y el enlace de la modalidad. La consulta humana abre WhatsApp, y el aporte voluntario aparece después de la lectura.
+
+Las pruebas de selección, correspondencia, teclado, tamaños de pantalla, privacidad y consentimiento se ejecutan con `python docs/pruebas_lecturas.py` en un entorno de pruebas con Playwright y Chromium.
