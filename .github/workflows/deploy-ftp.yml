@@ -39,7 +39,10 @@ jobs:
           echo "::add-mask::$FTP_PASS"
 
           lftp <<LFTP
-          set ftp:ssl-allow no
+          set ftp:ssl-allow yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set ssl:verify-certificate yes
           set net:max-retries 2
           set net:timeout 20
           open -p "$FTP_PORT" "$FTP_HOST"
