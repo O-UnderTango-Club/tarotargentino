@@ -30,15 +30,18 @@ jobs:
         run: |
           set -euo pipefail
 
-          FTP_HOST="$(jq -r '.host' .vscode/sftp.json)"
+          # Official secure host and isolated Tarot document root, verified in Ferozo.
+          FTP_HOST="c2840725.ferozo.com"
           FTP_USER="$(jq -r '.username' .vscode/sftp.json)"
           FTP_PASS="$(jq -r '.password' .vscode/sftp.json)"
           FTP_PORT="$(jq -r '.port // 21' .vscode/sftp.json)"
-          FTP_REMOTE="$(jq -r '.remotePath // "/public_html/"' .vscode/sftp.json)"
-
+          FTP_REMOTE="/public_html/tarot/"
           echo "::add-mask::$FTP_PASS"
 
+          # Read-only preflight. Stop before writing if the account's current
+          # directory or the public Tarot page does not match the verified target.
           lftp <<LFTP
+          set cmd:fail-exit yes
           set ftp:ssl-allow yes
           set ftp:ssl-force yes
           set ftp:ssl-protect-data yes
@@ -47,13 +50,45 @@ jobs:
           set net:timeout 20
           open -p "$FTP_PORT" "$FTP_HOST"
           user "$FTP_USER" "$FTP_PASS"
-          mirror --reverse --verbose --parallel=4 \
-            --exclude-glob .git* \
-            --exclude-glob .github/ \
-            --exclude-glob .vscode/ \
-            --exclude-glob docs/ \
-            --exclude-glob README.md \
-            --exclude-glob desktop.ini \
-            ./ "$FTP_REMOTE"
+          cd "$FTP_REMOTE"
+          pwd > "$RUNNER_TEMP/tarot-ftp-pwd.txt"
+          get index.html -o "$RUNNER_TEMP/tarot-current-index.html"
+          bye
+          LFTP
+
+          python3 - "$RUNNER_TEMP/tarot-ftp-pwd.txt" <<'PY'
+          import sys
+          import urllib.parse
+          from pathlib import Path
+          value = Path(sys.argv[1]).read_text().strip()
+          path = urllib.parse.unquote(urllib.parse.urlsplit(value).path).rstrip("/")
+          if path != "/public_html/tarot":
+              raise SystemExit("FTP document root did not match the approved Tarot directory. No files uploaded.")
+          print("FTP document root verified: /public_html/tarot")
+          PY
+          grep -q 'id="formTarot"' "$RUNNER_TEMP/tarot-current-index.html"
+          grep -q 'id="ritualDeck"' "$RUNNER_TEMP/tarot-current-index.html"
+          echo "Existing Tarot homepage verified."
+
+          # Deliberately narrow allowlist for this release. Never mirror the
+          # shared hosting root, upload dotfiles, or delete remote content.
+          lftp <<LFTP
+          set cmd:fail-exit yes
+          set ftp:ssl-allow yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set ssl:verify-certificate yes
+          set net:max-retries 2
+          set net:timeout 20
+          open -p "$FTP_PORT" "$FTP_HOST"
+          user "$FTP_USER" "$FTP_PASS"
+          cd "$FTP_REMOTE"
+          mkdir -p suenos
+          put suenos/portada.jpg -o suenos/portada.jpg
+          put suenos/suenos.css -o suenos/suenos.css
+          put suenos/suenos.js -o suenos/suenos.js
+          put suenos/index.html -o suenos/index.html
+          put style.css -o style.css
+          put index.html -o index.html
           bye
           LFTP
