@@ -634,3 +634,13 @@ h1 em {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* A quiet doorway to the separate dreams laboratory. */
+.header-nav{display:flex;align-items:center;gap:18px}
+.dreams-link{color:var(--blue-deep);font-family:Arial,Helvetica,sans-serif;font-size:.88rem;font-weight:700;text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--gold);padding-bottom:4px}
+.dreams-link:hover{color:var(--red)}
+.dreams-teaser{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:24px;padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(130deg,#e8dbbd,#fffaf0);margin:32px 0;box-shadow:var(--shadow)}
+.dreams-teaser-symbol{width:86px;height:86px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--gold-soft);font-size:3rem;box-shadow:0 0 0 5px rgba(199,151,45,.2)}
+.dreams-teaser h2{margin:0 0 8px}
+.dreams-teaser p:not(.eyebrow){line-height:1.6;color:rgba(13,27,42,.76);margin:0 0 15px}
+@media(max-width:620px){.header-nav{gap:10px}.header-nav .header-note{display:none}.dreams-teaser{grid-template-columns:1fr;gap:18px}.dreams-teaser-symbol{width:64px;height:64px;font-size:2.25rem}.dreams-link{font-size:.84rem}}
